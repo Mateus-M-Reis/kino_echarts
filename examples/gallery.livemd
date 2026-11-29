@@ -38,6 +38,8 @@ map chart, where `KinoECharts` registers the GeoJSON before creating the
 instance.
 
 ```elixir
+charts = ChartGallery.charts()
+
 Enum.each(charts, fn chart ->
   Kino.render(
     Kino.Markdown.new("""

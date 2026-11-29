@@ -13,7 +13,7 @@ supports. The ECharts 6 bundle is vendored, so charts work offline.
 Once published on Hex:
 
 ```elixir
-Mix.install([{:kino_echarts, "~> 0.1"}])
+Mix.install([{:kino_echarts, "~> 0.2"}])
 ```
 
 Until then, install straight from GitHub:
@@ -70,6 +70,49 @@ option = %{
 KinoECharts.new(option, height: 420, theme: "dark")
 ```
 
+### Map
+
+ECharts does not bundle geographic data. Register one or more GeoJSON maps with
+`:maps`; the client calls `echarts.registerMap/2` before creating the instance:
+
+```elixir
+KinoECharts.new(
+  %{
+    visualMap: %{min: 0, max: 100, left: 20, bottom: 20},
+    series: [
+      %{
+        type: "map",
+        map: "demo",
+        data: [
+          %{name: "Norte", value: 80},
+          %{name: "Sul", value: 45}
+        ]
+      }
+    ]
+  },
+  maps: %{"demo" => geo_json}
+)
+```
+
+## Charts
+
+The gallery covers every declarative 2D chart family in ECharts 6:
+
+- cartesian: line, bar, scatter, effectScatter, heatmap, pictorialBar, lines,
+  themeRiver;
+- financial: candlestick, boxplot, calendar heatmap;
+- circular: pie, radar, gauge, funnel, chord;
+- hierarchy and flow: tree, treemap, sunburst, graph, sankey, parallel;
+- geo and matrix: map, matrix.
+
+See the
+[gallery notebook](https://github.com/Mateus-M-Reis/kino_echarts/blob/main/examples/gallery.livemd)
+for a rendered example of each one.
+
+`custom` series require JavaScript `renderItem` functions and cannot be
+expressed as JSON. 3D charts (`bar3D`, `map3D`, `globe`, ...) belong to the
+separate `echarts-gl` bundle, which is not vendored here.
+
 ## Options
 
 `KinoECharts.new(option, opts)` accepts:
@@ -79,6 +122,7 @@ KinoECharts.new(option, height: 420, theme: "dark")
 | `:height` | `420` | Chart height in pixels. |
 | `:theme` | `nil` | ECharts theme, such as `"dark"` or `:dark`. |
 | `:renderer` | `"canvas"` | `"canvas"` or `"svg"`. SVG is useful for printing and crisp screenshots. |
+| `:maps` | `%{}` | Map of `name => GeoJSON` registered before rendering, for `map` series. |
 
 The option map can use atom or string keys. It is JSON-encoded before being
 sent to the browser, so all values must be JSON-encodable.
@@ -91,7 +135,10 @@ to anyone who can load the notebook output.
 
 ## Development
 
-There is a runnable notebook at [examples/basic.livemd](examples/basic.livemd).
+There are runnable notebooks at
+[examples/basic.livemd](https://github.com/Mateus-M-Reis/kino_echarts/blob/main/examples/basic.livemd)
+and
+[examples/gallery.livemd](https://github.com/Mateus-M-Reis/kino_echarts/blob/main/examples/gallery.livemd).
 Run `livebook server examples` from the repository root.
 
 ```bash

@@ -42,9 +42,12 @@ defmodule KinoECharts do
   ## Options
 
     * `:height` - canvas height in pixels, defaults to `420`
-    * `:theme` - optional ECharts theme, for example `"dark"` or `:dark`
+    * `:theme` - optional ECharts theme, a name such as `"dark"`/`:dark` or a
+      theme map
     * `:renderer` - `"canvas"` (default) or `"svg"`; SVG can be useful for
       crisp screenshots and printing, canvas is faster for large series
+    * `:maps` - map of `name => GeoJSON` registered with ECharts before the
+      option is applied. Use this for `map` series:
 
   ## Examples
 
@@ -53,6 +56,15 @@ defmodule KinoECharts do
         yAxis: %{type: "value"},
         series: [%{type: "bar", data: [1, 3, 2]}]
       }, height: 300, theme: "dark")
+
+  A map chart registers its GeoJSON first:
+
+      KinoECharts.new(
+        %{
+          series: [%{type: "map", map: "demo", data: [%{name: "A", value: 10}]}]
+        },
+        maps: %{"demo" => geo_json}
+      )
 
   """
   @spec new(option(), keyword()) :: %Kino.JS{}
@@ -66,11 +78,13 @@ defmodule KinoECharts do
       Keyword.validate!(opts,
         height: @default_height,
         theme: nil,
-        renderer: @default_renderer
+        renderer: @default_renderer,
+        maps: %{}
       )
 
     height = opts[:height]
     renderer = opts[:renderer]
+    maps = opts[:maps]
     theme = normalize_theme(opts[:theme])
 
     unless is_integer(height) and height > 0 do
@@ -82,15 +96,21 @@ defmodule KinoECharts do
             "expected :renderer to be one of #{inspect(@renderers)}, got: #{inspect(renderer)}"
     end
 
-    unless is_nil(theme) or is_binary(theme) do
-      raise ArgumentError, "expected :theme to be a string or atom, got: #{inspect(theme)}"
+    unless is_nil(theme) or is_binary(theme) or is_map(theme) do
+      raise ArgumentError,
+            "expected :theme to be a string, atom or map, got: #{inspect(theme)}"
+    end
+
+    unless is_map(maps) do
+      raise ArgumentError, "expected :maps to be a map of name => GeoJSON, got: #{inspect(maps)}"
     end
 
     Kino.JS.new(__MODULE__, %{
       option: option,
       height: height,
       theme: theme,
-      renderer: renderer
+      renderer: renderer,
+      maps: maps
     })
   end
 

@@ -3,6 +3,8 @@
 A minimal Livebook notebook for the local `kino_echarts` checkout. Run
 `livebook server examples` from the repository root.
 
+For every supported chart family, open [gallery.livemd](gallery.livemd).
+
 ```elixir
 Mix.install([{:kino_echarts, path: Path.expand("..", __DIR__)}])
 ```

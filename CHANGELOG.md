@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 - 2026-11-29
+
+- Add `:maps` for registering GeoJSON maps before rendering, enabling `map`
+  series.
+- Allow theme maps in addition to named themes.
+- Add a 24-chart gallery covering every declarative ECharts series type:
+  cartesian, financial, circular, hierarchy/flow, geo and matrix.
+- Add chart gallery regression tests.
+
 ## 0.1.0 - 2026-11-29
 
 - Initial release.

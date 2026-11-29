@@ -18,6 +18,10 @@ export async function init(ctx, data) {
   root.style.background = "transparent"
 
   try {
+    for (const [name, geoJson] of Object.entries(data.maps || {})) {
+      window.echarts.registerMap(name, geoJson)
+    }
+
     const chart = window.echarts.init(root, data.theme || null, {
       renderer: data.renderer || "canvas"
     })

@@ -35,6 +35,24 @@ defmodule KinoEChartsTest do
     assert data.height == 420
     assert data.theme == nil
     assert data.renderer == "canvas"
+    assert data.maps == %{}
+  end
+
+  test "passes GeoJSON maps and theme maps to the client" do
+    geo_json = %{
+      "type" => "FeatureCollection",
+      "features" => []
+    }
+
+    theme = %{"color" => ["#38bdf8", "#f59e0b"]}
+
+    kino = KinoECharts.new(@option, maps: %{"demo" => geo_json}, theme: theme)
+
+    state = :sys.get_state(Kino.JS.DataStore)
+    %{data: data} = state.ref_with_data[kino.ref]
+
+    assert data.maps == %{"demo" => geo_json}
+    assert data.theme == theme
   end
 
   test "rejects options that are not maps" do
@@ -56,6 +74,10 @@ defmodule KinoEChartsTest do
 
     assert_raise ArgumentError, ~r/unknown keys/, fn ->
       KinoECharts.new(@option, width: 800)
+    end
+
+    assert_raise ArgumentError, ~r/:maps/, fn ->
+      KinoECharts.new(@option, maps: "not a map")
     end
   end
 

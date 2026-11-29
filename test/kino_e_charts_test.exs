@@ -1,0 +1,73 @@
+defmodule KinoEChartsTest do
+  use ExUnit.Case, async: false
+
+  @option %{
+    "xAxis" => %{"type" => "category", "data" => ["a", "b", "c"]},
+    "yAxis" => %{"type" => "value"},
+    "series" => [%{"type" => "line", "data" => [1, 3, 2]}]
+  }
+
+  test "builds a Kino.JS output from an ECharts option" do
+    kino = KinoECharts.new(@option)
+
+    assert %Kino.JS{module: KinoECharts} = kino
+    assert is_binary(kino.ref)
+  end
+
+  test "passes height, theme and renderer to the client" do
+    kino = KinoECharts.new(@option, height: 300, theme: :dark, renderer: "svg")
+
+    state = :sys.get_state(Kino.JS.DataStore)
+    %{data: data} = state.ref_with_data[kino.ref]
+
+    assert data.option == @option
+    assert data.height == 300
+    assert data.theme == "dark"
+    assert data.renderer == "svg"
+  end
+
+  test "uses canvas at 420px by default" do
+    kino = KinoECharts.new(@option)
+
+    state = :sys.get_state(Kino.JS.DataStore)
+    %{data: data} = state.ref_with_data[kino.ref]
+
+    assert data.height == 420
+    assert data.theme == nil
+    assert data.renderer == "canvas"
+  end
+
+  test "rejects options that are not maps" do
+    invalid_option = [%{"type" => "line"}]
+
+    assert_raise ArgumentError, ~r/expected an ECharts option map/, fn ->
+      apply(KinoECharts, :new, [invalid_option])
+    end
+  end
+
+  test "rejects invalid rendering options" do
+    assert_raise ArgumentError, ~r/:height/, fn ->
+      KinoECharts.new(@option, height: 0)
+    end
+
+    assert_raise ArgumentError, ~r/:renderer/, fn ->
+      KinoECharts.new(@option, renderer: "webgl")
+    end
+
+    assert_raise ArgumentError, ~r/unknown keys/, fn ->
+      KinoECharts.new(@option, width: 800)
+    end
+  end
+
+  test "packages both the client entrypoint and the ECharts bundle" do
+    assets = KinoECharts.__assets_info__()
+    assert assets.js_path == "main.js"
+    assert File.exists?(assets.archive_path)
+
+    {:ok, entries} = :erl_tar.table(String.to_charlist(assets.archive_path), [:compressed])
+    files = Enum.map(entries, &List.to_string/1)
+
+    assert "main.js" in files
+    assert "echarts.min.js" in files
+  end
+end

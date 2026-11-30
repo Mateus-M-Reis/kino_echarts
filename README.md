@@ -13,7 +13,7 @@ supports. The ECharts 6 bundle is vendored, so charts work offline.
 Once published on Hex:
 
 ```elixir
-Mix.install([{:kino_echarts, "~> 0.2"}])
+Mix.install([{:kino_echarts, "~> 0.3"}])
 ```
 
 Until then, install straight from GitHub:
@@ -94,24 +94,62 @@ KinoECharts.new(
 )
 ```
 
+### Custom series
+
+ECharts callbacks cannot travel as JSON. Pass their source with `:functions`
+and use a marker where the function is expected:
+
+```elixir
+render_item = """
+function (params, api) {
+  const x = api.value(0);
+  const y = api.value(1);
+  return {
+    type: "rect",
+    shape: {x: api.coord([x, y])[0], y: 0, width: 20, height: 20},
+    style: api.style()
+  };
+}
+"""
+
+KinoECharts.new(
+  %{
+    xAxis: %{type: "category", data: ["A", "B", "C"]},
+    yAxis: %{type: "value"},
+    series: [
+      %{
+        type: "custom",
+        renderItem: %{"$function" => "renderItem"},
+        data: [[0, 10], [1, 20], [2, 15]]
+      }
+    ]
+  },
+  functions: %{"renderItem" => render_item}
+)
+```
+
+Functions are compiled with `new Function` in the browser. Only pass trusted
+code, just like any other Livebook cell.
+
 ## Charts
 
-The gallery covers every declarative 2D chart family in ECharts 6:
+The gallery covers every built-in 2D chart family in ECharts 6:
 
 - cartesian: line, bar, scatter, effectScatter, heatmap, pictorialBar, lines,
   themeRiver;
 - financial: candlestick, boxplot, calendar heatmap;
 - circular: pie, radar, gauge, funnel, chord;
 - hierarchy and flow: tree, treemap, sunburst, graph, sankey, parallel;
-- geo and matrix: map, matrix.
+- geo and matrix: map, matrix;
+- extensibility: custom series with a JavaScript `renderItem`, passed through
+  the `:functions` option.
 
 See the
 [gallery notebook](https://github.com/Mateus-M-Reis/kino_echarts/blob/main/examples/gallery.livemd)
 for a rendered example of each one.
 
-`custom` series require JavaScript `renderItem` functions and cannot be
-expressed as JSON. 3D charts (`bar3D`, `map3D`, `globe`, ...) belong to the
-separate `echarts-gl` bundle, which is not vendored here.
+3D charts (`bar3D`, `map3D`, `globe`, ...) belong to the separate
+`echarts-gl` bundle, which is not vendored here.
 
 ## Options
 
@@ -123,6 +161,7 @@ separate `echarts-gl` bundle, which is not vendored here.
 | `:theme` | `nil` | ECharts theme, such as `"dark"` or `:dark`. |
 | `:renderer` | `"canvas"` | `"canvas"` or `"svg"`. SVG is useful for printing and crisp screenshots. |
 | `:maps` | `%{}` | Map of `name => GeoJSON` registered before rendering, for `map` series. |
+| `:functions` | `%{}` | Map of callback name to JavaScript source, referenced in the option as `%{"$function" => "name"}`. |
 
 The option map can use atom or string keys. It is JSON-encoded before being
 sent to the browser, so all values must be JSON-encodable.

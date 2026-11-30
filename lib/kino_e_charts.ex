@@ -47,7 +47,26 @@ defmodule KinoECharts do
     * `:renderer` - `"canvas"` (default) or `"svg"`; SVG can be useful for
       crisp screenshots and printing, canvas is faster for large series
     * `:maps` - map of `name => GeoJSON` registered with ECharts before the
-      option is applied. Use this for `map` series:
+      option is applied. Use this for `map` series
+    * `:functions` - map of callback name to JavaScript function source. Use
+      `%{"$function" => "name"}` in the option where ECharts expects a
+      function, such as a `custom` series' `renderItem`. Functions run in the
+      browser and must be trusted code:
+
+          KinoECharts.new(
+            %{
+              series: [
+                %{
+                  type: "custom",
+                  renderItem: %{"$function" => "renderItem"},
+                  data: [[0, 10], [1, 20]]
+                }
+              ]
+            },
+            functions: %{
+              "renderItem" => "function (params, api) { ... }"
+            }
+          )
 
   ## Examples
 
@@ -79,12 +98,14 @@ defmodule KinoECharts do
         height: @default_height,
         theme: nil,
         renderer: @default_renderer,
-        maps: %{}
+        maps: %{},
+        functions: %{}
       )
 
     height = opts[:height]
     renderer = opts[:renderer]
     maps = opts[:maps]
+    functions = opts[:functions]
     theme = normalize_theme(opts[:theme])
 
     unless is_integer(height) and height > 0 do
@@ -105,12 +126,22 @@ defmodule KinoECharts do
       raise ArgumentError, "expected :maps to be a map of name => GeoJSON, got: #{inspect(maps)}"
     end
 
+    unless is_map(functions) and
+             Enum.all?(functions, fn {name, source} ->
+               (is_binary(name) or is_atom(name)) and is_binary(source)
+             end) do
+      raise ArgumentError,
+            "expected :functions to be a map of name => JavaScript source, got: " <>
+              inspect(functions)
+    end
+
     Kino.JS.new(__MODULE__, %{
       option: option,
       height: height,
       theme: theme,
       renderer: renderer,
-      maps: maps
+      maps: maps,
+      functions: functions
     })
   end
 

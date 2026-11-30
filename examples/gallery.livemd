@@ -52,7 +52,8 @@ Enum.each(charts, fn chart ->
   KinoECharts.render(chart.option,
     height: chart.height,
     theme: "dark",
-    maps: chart.maps
+    maps: chart.maps,
+    functions: chart.functions
   )
 end)
 ```
@@ -62,8 +63,9 @@ end)
 - All built-in 2D series are covered: line, bar, pie, scatter,
   effectScatter, radar, candlestick, boxplot, heatmap, map, tree, treemap,
   sunburst, graph, gauge, funnel, parallel, sankey, pictorialBar,
-  themeRiver, lines, calendar, chord and matrix.
-- `custom` series require JavaScript `renderItem` functions, so they are not
-  expressible as JSON. Use a dedicated `Kino.JS` kino if you need one.
+  themeRiver, lines, calendar, chord, matrix and custom.
+- `custom` series use the `:functions` option. The option stores a
+  `%{"$function" => "name"}` marker and the matching JavaScript is compiled
+  in the browser.
 - 3D charts belong to `echarts-gl`, a separate bundle from the core ECharts
   build vendored here.

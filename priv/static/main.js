@@ -22,11 +22,14 @@ export async function init(ctx, data) {
       window.echarts.registerMap(name, geoJson)
     }
 
+    const functions = compileFunctions(data.functions)
+    const option = reviveFunctions(data.option, functions)
+
     const chart = window.echarts.init(root, data.theme || null, {
       renderer: data.renderer || "canvas"
     })
 
-    chart.setOption(data.option, {notMerge: true})
+    chart.setOption(option, {notMerge: true})
 
     const observer = new ResizeObserver(() => chart.resize())
     observer.observe(root)
@@ -49,4 +52,51 @@ function disposePrevious(root) {
   previous.observer.disconnect()
   previous.chart.dispose()
   delete root.__kinoECharts
+}
+
+// Compile callback sources sent from Elixir. This is intentionally limited to
+// trusted Livebook code: the notebook author already runs arbitrary code.
+function compileFunctions(sources) {
+  const functions = {}
+
+  for (const [name, source] of Object.entries(sources || {})) {
+    if (typeof source !== "string") {
+      throw new Error(`function ${name} must be a JavaScript source string`)
+    }
+
+    try {
+      functions[name] = new Function(`return (${source});`)()
+    } catch (error) {
+      throw new Error(`invalid function ${name}: ${error.message}`)
+    }
+
+    if (typeof functions[name] !== "function") {
+      throw new Error(`function ${name} did not evaluate to a function`)
+    }
+  }
+
+  return functions
+}
+
+// Replace {"$function": "name"} markers with the compiled functions.
+function reviveFunctions(value, functions) {
+  if (Array.isArray(value)) {
+    return value.map(item => reviveFunctions(item, functions))
+  }
+
+  if (value && typeof value === "object") {
+    if (typeof value["$function"] === "string") {
+      const name = value["$function"]
+      if (!(name in functions)) throw new Error(`unknown function: ${name}`)
+      return functions[name]
+    }
+
+    const result = {}
+    for (const [key, item] of Object.entries(value)) {
+      result[key] = reviveFunctions(item, functions)
+    }
+    return result
+  }
+
+  return value
 }

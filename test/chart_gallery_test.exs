@@ -4,15 +4,15 @@ defmodule ChartGalleryTest do
   use ExUnit.Case, async: true
 
   @expected_series ~w(
-    bar boxplot candlestick chord effectScatter funnel gauge graph heatmap
-    line lines map parallel pictorialBar pie radar sankey scatter sunburst
-    themeRiver tree treemap
+    bar boxplot candlestick chord custom effectScatter funnel gauge graph
+    heatmap line lines map parallel pictorialBar pie radar sankey scatter
+    sunburst themeRiver tree treemap
   )
 
   test "all gallery charts are well-formed option maps" do
     charts = ChartGallery.charts()
 
-    assert length(charts) == 24
+    assert length(charts) == 25
 
     Enum.each(charts, fn chart ->
       assert is_binary(chart.name)
@@ -22,10 +22,11 @@ defmodule ChartGalleryTest do
       assert chart.option["series"] != []
       assert is_integer(chart.height) and chart.height > 0
       assert is_map(chart.maps)
+      assert is_map(chart.functions)
     end)
   end
 
-  test "the gallery covers every declarative ECharts series type" do
+  test "the gallery covers every built-in ECharts series type" do
     types =
       ChartGallery.charts()
       |> Enum.flat_map(fn chart -> Enum.map(chart.option["series"], & &1["type"]) end)
@@ -40,5 +41,14 @@ defmodule ChartGalleryTest do
     assert Map.has_key?(map_chart.maps, "gallery-map")
     assert map_chart.maps["gallery-map"]["type"] == "FeatureCollection"
     assert length(map_chart.maps["gallery-map"]["features"]) == 4
+  end
+
+  test "the custom chart carries a renderItem callback" do
+    custom_chart = Enum.find(ChartGallery.charts(), &(&1.name == "Custom"))
+    [series] = custom_chart.option["series"]
+
+    assert series["type"] == "custom"
+    assert series["renderItem"] == %{"$function" => "renderItem"}
+    assert is_binary(custom_chart.functions["renderItem"])
   end
 end

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-11-29
+
+- Add `:functions` for JavaScript callbacks referenced by
+  `%{"$function" => "name"}` markers, enabling `custom` series.
+- Add a custom-series chart to the gallery (25 charts total).
+- Add callback validation and tests.
+
 ## 0.2.0 - 2026-11-29
 
 - Add `:maps` for registering GeoJSON maps before rendering, enabling `map`

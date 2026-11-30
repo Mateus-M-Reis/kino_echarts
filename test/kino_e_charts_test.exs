@@ -55,6 +55,17 @@ defmodule KinoEChartsTest do
     assert data.theme == theme
   end
 
+  test "passes JavaScript callback sources to the client" do
+    functions = %{"renderItem" => "function (params, api) { return null; }"}
+
+    kino = KinoECharts.new(@option, functions: functions)
+
+    state = :sys.get_state(Kino.JS.DataStore)
+    %{data: data} = state.ref_with_data[kino.ref]
+
+    assert data.functions == functions
+  end
+
   test "rejects options that are not maps" do
     invalid_option = [%{"type" => "line"}]
 
@@ -78,6 +89,10 @@ defmodule KinoEChartsTest do
 
     assert_raise ArgumentError, ~r/:maps/, fn ->
       KinoECharts.new(@option, maps: "not a map")
+    end
+
+    assert_raise ArgumentError, ~r/:functions/, fn ->
+      KinoECharts.new(@option, functions: %{"renderItem" => :not_source})
     end
   end
 

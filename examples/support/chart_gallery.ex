@@ -45,7 +45,14 @@ defmodule ChartGallery do
         map(),
         maps: %{"gallery-map" => map_geo_json()}
       ),
-      chart("Matrix", "Geo and matrix", "ECharts 6 matrix coordinate system.", matrix())
+      chart("Matrix", "Geo and matrix", "ECharts 6 matrix coordinate system.", matrix()),
+      chart(
+        "Custom",
+        "Extensibility",
+        "Custom series rendered by a JavaScript callback.",
+        custom(),
+        functions: %{"renderItem" => custom_renderer()}
+      )
     ]
   end
 
@@ -68,7 +75,8 @@ defmodule ChartGallery do
       description: description,
       option: option,
       height: Keyword.get(attrs, :height, 340),
-      maps: Keyword.get(attrs, :maps, %{})
+      maps: Keyword.get(attrs, :maps, %{}),
+      functions: Keyword.get(attrs, :functions, %{})
     }
   end
 
@@ -921,5 +929,52 @@ defmodule ChartGallery do
         }
       ]
     })
+  end
+
+  defp custom do
+    base(%{
+      "tooltip" => tooltip(%{"trigger" => "item"}),
+      "grid" => %{
+        "left" => 48,
+        "right" => 24,
+        "top" => 36,
+        "bottom" => 36,
+        "containLabel" => true
+      },
+      "xAxis" => %{"type" => "category", "data" => ["A", "B", "C", "D", "E"]},
+      "yAxis" => %{"type" => "value"},
+      "series" => [
+        %{
+          "type" => "custom",
+          "renderItem" => %{"$function" => "renderItem"},
+          "data" => [[0, 8], [1, 14], [2, 10], [3, 18], [4, 16]],
+          "itemStyle" => %{"color" => "#38bdf8"}
+        }
+      ]
+    })
+  end
+
+  defp custom_renderer do
+    """
+    function (params, api) {
+      const x = api.value(0);
+      const y = api.value(1);
+      const base = api.coord([x, 0]);
+      const top = api.coord([x, y]);
+      const width = 26;
+
+      return {
+        type: "rect",
+        shape: {
+          x: top[0] - width / 2,
+          y: top[1],
+          width: width,
+          height: base[1] - top[1],
+          r: 5
+        },
+        style: api.style()
+      };
+    }
+    """
   end
 end

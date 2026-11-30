@@ -21,7 +21,7 @@ Until then, install straight from GitHub:
 ```elixir
 Mix.install([
   {:kino, "~> 0.19"},
-  {:kino_echarts, github: "Mateus-M-Reis/kino_echarts"}
+  {:kino_echarts, github: "Mateus-M-Reis/kino_echarts", tag: "v0.4.1"}
 ])
 ```
 

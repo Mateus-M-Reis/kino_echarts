@@ -184,14 +184,31 @@ defmodule ChartGallery do
     theme = Keyword.get(opts, :theme, :dark)
     option = Map.merge(chart.option, theme_overrides(theme))
 
-    KinoECharts.new(option,
+    if chart.plugins != [] and not plugins_supported?() do
+      raise "chart #{inspect(chart.name)} needs kino_echarts 0.7 or newer; " <>
+              "update Mix.install/2 to {:kino_echarts, \"~> 0.7\"}"
+    end
+
+    kino_opts = [
       height: chart.height,
       theme: theme,
       gl: chart.gl,
-      plugins: chart.plugins,
       maps: chart.maps,
       functions: chart.functions
-    )
+    ]
+
+    # 0.6 does not know :plugins; do not pass an empty list to it.
+    kino_opts =
+      if chart.plugins == [], do: kino_opts, else: Keyword.put(kino_opts, :plugins, chart.plugins)
+
+    KinoECharts.new(option, kino_opts)
+  end
+
+  defp plugins_supported? do
+    case Application.spec(:kino_echarts, :vsn) do
+      version when is_list(version) -> Version.compare(to_string(version), "0.7.0") != :lt
+      _ -> false
+    end
   end
 
   # Small synthetic GeoJSON so map, map3D, lines3D and polygons3D examples work

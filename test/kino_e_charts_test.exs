@@ -51,6 +51,25 @@ defmodule KinoEChartsTest do
     assert state.ref_with_data[custom.ref].data.theme == "corporate"
   end
 
+  test "passes optional plugin bundles to the client" do
+    wordcloud = KinoECharts.new(@option, plugins: ["wordcloud"])
+    liquidfill = KinoECharts.new(@option, plugins: [:liquidfill])
+    state = :sys.get_state(Kino.JS.DataStore)
+
+    assert state.ref_with_data[wordcloud.ref].data.plugins == ["wordcloud"]
+    assert state.ref_with_data[liquidfill.ref].data.plugins == ["liquidfill"]
+  end
+
+  test "rejects unknown plugins" do
+    assert_raise ArgumentError, ~r/subset of/, fn ->
+      KinoECharts.new(@option, plugins: ["flash"])
+    end
+
+    assert_raise ArgumentError, ~r/:plugins to be a list/, fn ->
+      KinoECharts.new(@option, plugins: "wordcloud")
+    end
+  end
+
   test "passes the 3D renderer flag to the client" do
     kino = KinoECharts.new(@option, gl: true)
 

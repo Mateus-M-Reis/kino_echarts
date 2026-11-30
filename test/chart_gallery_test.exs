@@ -7,15 +7,15 @@ defmodule ChartGalleryTest do
   # so the 36 fixtures expose 34 distinct series types.
   @expected_series ~w(
     bar bar3D boxplot candlestick chord custom effectScatter flowGL funnel gauge
-    graph graphGL heatmap line line3D lines lines3D linesGL map map3D parallel
+    graph graphGL heatmap line line3D lines lines3D linesGL liquidFill map map3D parallel
     pictorialBar pie polygons3D radar sankey scatter scatter3D scatterGL sunburst
-    surface themeRiver tree treemap
+    surface themeRiver tree treemap wordCloud
   )
 
   test "all gallery charts are well-formed option maps" do
     charts = ChartGallery.charts()
 
-    assert length(charts) == 37
+    assert length(charts) == 39
 
     Enum.each(charts, fn chart ->
       assert is_binary(chart.name)
@@ -78,6 +78,11 @@ defmodule ChartGalleryTest do
     Enum.each(@gl_charts, fn name ->
       assert ChartGallery.get!(name).gl, "#{name} must set gl: true"
     end)
+  end
+
+  test "plugin charts declare the bundle they need" do
+    assert ChartGallery.get!("Word cloud").plugins == ["wordcloud"]
+    assert ChartGallery.get!("Liquid fill").plugins == ["liquidfill"]
   end
 
   test "applies light and dark theme overrides" do

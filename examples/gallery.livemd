@@ -327,6 +327,22 @@ render_chart.("Lines GL")
 render_chart.("Flow GL")
 ```
 
+## Word cloud
+
+**Extensions** — Weighted words laid out by `echarts-wordcloud`.
+
+```elixir
+render_chart.("Word cloud")
+```
+
+## Liquid fill
+
+**Extensions** — Animated liquid gauge from `echarts-liquidfill`.
+
+```elixir
+render_chart.("Liquid fill")
+```
+
 ## Custom
 
 **Extensibility** — Custom series rendered by a JavaScript callback.

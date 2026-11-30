@@ -5,8 +5,20 @@
 //
 // The asset is public, so never put secrets in the option map.
 
+const PLUGINS = {
+  wordcloud: "echarts-wordcloud.min.js",
+  liquidfill: "echarts-liquidfill.min.js"
+}
+
 export async function init(ctx, data) {
   await ctx.importJS("echarts.min.js")
+
+  for (const plugin of data.plugins || []) {
+    const file = PLUGINS[plugin]
+    if (!file) throw new Error(`unknown KinoECharts plugin: ${plugin}`)
+    await ctx.importJS(file)
+  }
+
   if (data.gl) await ctx.importJS("echarts-gl.min.js")
 
   const root = ctx.root

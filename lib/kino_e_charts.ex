@@ -33,6 +33,7 @@ defmodule KinoECharts do
   @default_height 420
   @default_renderer "canvas"
   @renderers ~w(canvas svg)
+  @plugins ~w(wordcloud liquidfill)
 
   @type option :: map()
 
@@ -52,6 +53,10 @@ defmodule KinoECharts do
     * `:maps` - map of `name => GeoJSON` registered with ECharts before the
       option is applied. Use this for `map`, `map3D`, `lines3D` and
       `polygons3D` charts
+    * `:plugins` - optional list of bundled extensions. `"wordcloud"` loads
+      `echarts-wordcloud` for `wordCloud` series and `"liquidfill"` loads
+      `echarts-liquidfill` for `liquidFill` series. Both are loaded after the
+      core ECharts bundle
     * `:functions` - map of callback name to JavaScript function source. Use
       `%{"$function" => "name"}` in the option where ECharts expects a
       function, such as a `custom` series' `renderItem`. Functions run in the
@@ -106,6 +111,7 @@ defmodule KinoECharts do
         theme: nil,
         renderer: @default_renderer,
         gl: false,
+        plugins: [],
         maps: %{},
         functions: %{}
       )
@@ -113,6 +119,7 @@ defmodule KinoECharts do
     height = opts[:height]
     renderer = opts[:renderer]
     gl = opts[:gl]
+    plugins = normalize_plugins(opts[:plugins])
     maps = opts[:maps]
     functions = opts[:functions]
     theme = normalize_theme(opts[:theme])
@@ -135,6 +142,11 @@ defmodule KinoECharts do
       raise ArgumentError, "expected :gl to be a boolean, got: #{inspect(gl)}"
     end
 
+    unless Enum.all?(plugins, &(&1 in @plugins)) do
+      raise ArgumentError,
+            "expected :plugins to be a subset of #{inspect(@plugins)}, got: #{inspect(plugins)}"
+    end
+
     unless is_map(maps) do
       raise ArgumentError, "expected :maps to be a map of name => GeoJSON, got: #{inspect(maps)}"
     end
@@ -154,6 +166,7 @@ defmodule KinoECharts do
       theme: theme,
       renderer: renderer,
       gl: gl,
+      plugins: plugins,
       maps: maps,
       functions: functions
     })
@@ -173,6 +186,21 @@ defmodule KinoECharts do
     kino = new(option, opts)
     Kino.render(kino)
     kino
+  end
+
+  defp normalize_plugins(nil), do: []
+
+  defp normalize_plugins(plugins) when is_list(plugins) do
+    plugins
+    |> Enum.map(fn
+      plugin when is_atom(plugin) -> Atom.to_string(plugin)
+      plugin -> plugin
+    end)
+    |> Enum.uniq()
+  end
+
+  defp normalize_plugins(plugins) do
+    raise ArgumentError, "expected :plugins to be a list, got: #{inspect(plugins)}"
   end
 
   # `nil` is how ECharts selects its default light palette. `:light` is a

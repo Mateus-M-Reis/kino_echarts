@@ -11,7 +11,7 @@ supports. The ECharts 6 bundle is vendored, so charts work offline.
 ## Installation
 
 ```elixir
-Mix.install([{:kino_echarts, "~> 0.6"}])
+Mix.install([{:kino_echarts, "~> 0.7"}])
 ```
 
 For development against a checkout:
@@ -146,7 +146,8 @@ The gallery covers every built-in 2D chart family in ECharts 6:
 - hierarchy and flow: tree, treemap, sunburst, graph, sankey, parallel;
 - geo and matrix: map, matrix;
 - extensibility: custom series with a JavaScript `renderItem`, passed through
-  the `:functions` option;
+  the `:functions` option; optional `wordCloud` and `liquidFill` extensions
+  loaded through `plugins: ["wordcloud" | "liquidfill"]`;
 - 3D/GL: `bar3D`, `scatter3D`, `line3D`, `surface`, `globe`, `map3D`,
   `lines3D`, `polygons3D`, `scatterGL`, `graphGL`, `linesGL` and `flowGL`,
   loaded on demand with `gl: true`. `mapbox3D` and `maptalks3D` need external
@@ -169,7 +170,8 @@ loaded when a chart uses `gl: true`, so 2D charts do not pay for it.
 | `:theme` | `nil` | `:light` (default), `:dark`, a custom theme name, or a theme map. |
 | `:renderer` | `"canvas"` | `"canvas"` or `"svg"`. SVG is useful for printing and crisp screenshots. |
 | `:gl` | `false` | Load `echarts-gl` for 3D series. |
-| `:maps` | `%{}` | Map of `name => GeoJSON` registered before rendering, for `map` series. |
+| `:plugins` | `[]` | Load bundled extensions: `"wordcloud"` and/or `"liquidfill"`. |
+| `:maps` | `%{}` | Map of `name => GeoJSON` registered before rendering, for map/3D series. |
 | `:functions` | `%{}` | Map of callback name to JavaScript source, referenced in the option as `%{"$function" => "name"}`. |
 
 The option map can use atom or string keys. It is JSON-encoded before being

@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 - 2026-11-30
 
+- Add optional `wordCloud` and `liquidFill` extensions, loaded on demand with
+  `plugins: ["wordcloud"]` / `plugins: ["liquidfill"]`.
 - Add the `linesGL` WebGL example and document the external-SDK-only
   `mapbox3D`/`maptalks3D` types.
+- Expand the gallery to 39 charts and move examples to Livebook setup cells.
 
 ## 0.6.0 - 2026-11-30
 

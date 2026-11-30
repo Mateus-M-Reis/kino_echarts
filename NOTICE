@@ -17,3 +17,9 @@ specific language governing permissions and limitations under the License.
 
 Apache ECharts source: https://github.com/apache/echarts
 Apache ECharts GL source: https://github.com/ecomfe/echarts-gl
+
+
+This product includes echarts-wordcloud 2.1.0 (ISC) and echarts-liquidfill
+3.1.0 (BSD-3-Clause). Full license texts are shipped under
+priv/static/licenses/. The word cloud extension also includes wordcloud2.js
+(MIT), Copyright 2011-2019 Tim Guan-tin Chien and contributors.

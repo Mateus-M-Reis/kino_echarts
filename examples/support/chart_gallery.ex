@@ -149,6 +149,22 @@ defmodule ChartGallery do
         height: 420
       ),
       chart(
+        "Word cloud",
+        "Extensions",
+        "Weighted words laid out by echarts-wordcloud.",
+        word_cloud(),
+        plugins: ["wordcloud"],
+        height: 400
+      ),
+      chart(
+        "Liquid fill",
+        "Extensions",
+        "Animated liquid gauge from echarts-liquidfill.",
+        liquid_fill(),
+        plugins: ["liquidfill"],
+        height: 400
+      ),
+      chart(
         "Custom",
         "Extensibility",
         "Custom series rendered by a JavaScript callback.",
@@ -172,6 +188,7 @@ defmodule ChartGallery do
       height: chart.height,
       theme: theme,
       gl: chart.gl,
+      plugins: chart.plugins,
       maps: chart.maps,
       functions: chart.functions
     )
@@ -199,6 +216,7 @@ defmodule ChartGallery do
       option: option,
       height: Keyword.get(attrs, :height, 340),
       gl: Keyword.get(attrs, :gl, false),
+      plugins: Keyword.get(attrs, :plugins, []),
       maps: Keyword.get(attrs, :maps, %{}),
       functions: Keyword.get(attrs, :functions, %{})
     }
@@ -1419,6 +1437,61 @@ defmodule ChartGallery do
           "particleSize" => 4,
           "particleSpeed" => 2,
           "particleColor" => "#38bdf8"
+        }
+      ]
+    })
+  end
+
+  defp word_cloud do
+    base(%{
+      "tooltip" => %{},
+      "series" => [
+        %{
+          "type" => "wordCloud",
+          "shape" => "circle",
+          "sizeRange" => [14, 52],
+          "rotationRange" => [-45, 45],
+          "rotationStep" => 45,
+          "gridSize" => 8,
+          "textStyle" => %{"color" => "#38bdf8", "fontWeight" => "600"},
+          "emphasis" => %{"textStyle" => %{"color" => "#f59e0b"}},
+          "data" => [
+            %{"name" => "backtest", "value" => 100},
+            %{"name" => "Livebook", "value" => 82},
+            %{"name" => "ECharts", "value" => 78},
+            %{"name" => "paper trading", "value" => 64},
+            %{"name" => "drawdown", "value" => 52},
+            %{"name" => "risk", "value" => 48},
+            %{"name" => "funding", "value" => 38},
+            %{"name" => "Sharpe", "value" => 34},
+            %{"name" => "Elixir", "value" => 30},
+            %{"name" => "research", "value" => 26}
+          ]
+        }
+      ]
+    })
+  end
+
+  defp liquid_fill do
+    base(%{
+      "tooltip" => %{},
+      "series" => [
+        %{
+          "type" => "liquidFill",
+          "data" => [0.72, 0.62, 0.52],
+          "radius" => "72%",
+          "label" => %{
+            "fontSize" => 38,
+            "color" => "#94a3b8",
+            "insideColor" => "#0f172a"
+          },
+          "outline" => %{
+            "borderDistance" => 6,
+            "itemStyle" => %{"borderColor" => "#38bdf8", "borderWidth" => 3}
+          },
+          "backgroundStyle" => %{"color" => "rgba(148, 163, 184, 0.08)"},
+          "color" => ["#38bdf8", "#34d399", "#a78bfa"],
+          "itemStyle" => %{"opacity" => 0.72}
         }
       ]
     })

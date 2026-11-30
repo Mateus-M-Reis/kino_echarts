@@ -8,8 +8,8 @@ Mix.install([
 
 Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
 
-# A dark default keeps every chart cell runnable before the Tema cell is run.
-render_chart = fn name -> ChartGallery.kino(name, theme: :dark) end
+# Match Livebook's default light canvas; Tema can switch to dark.
+render_chart = fn name -> ChartGallery.kino(name, theme: :light) end
 ```
 
 ## Sobre
@@ -19,11 +19,12 @@ The setup cell installs the package and loads the fixtures from this checkout.
 
 ## Tema
 
-Run this cell once. Choose **Escuro** or **Claro**, then re-evaluate a chart
+Run this cell once. Choose **Claro** or **Escuro**, then re-evaluate a chart
 cell. Each chart is independent, so you can compare both themes side by side.
 
 ```elixir
-theme_input = Kino.Input.select("Tema", [{"dark", "Escuro"}, {"light", "Claro"}], default: "dark")
+theme_input =
+  Kino.Input.select("Tema", [{"light", "Claro"}, {"dark", "Escuro"}], default: "light")
 
 render_chart = fn name ->
   ChartGallery.kino(name, theme: Kino.Input.read(theme_input))

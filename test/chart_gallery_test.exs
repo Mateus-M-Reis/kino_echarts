@@ -86,13 +86,17 @@ defmodule ChartGalleryTest do
   end
 
   test "applies light and dark theme overrides" do
+    default = ChartGallery.kino("Line")
     light = ChartGallery.kino("Line", theme: :light)
     dark = ChartGallery.kino("Line", theme: :dark)
 
     state = :sys.get_state(Kino.JS.DataStore)
+    default_data = state.ref_with_data[default.ref].data
     light_data = state.ref_with_data[light.ref].data
     dark_data = state.ref_with_data[dark.ref].data
 
+    assert default_data.theme == nil
+    assert default_data.option["backgroundColor"] == "#ffffff"
     assert light_data.theme == nil
     assert light_data.option["backgroundColor"] == "#ffffff"
     assert dark_data.theme == "dark"

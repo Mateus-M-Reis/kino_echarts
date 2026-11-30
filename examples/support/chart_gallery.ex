@@ -181,7 +181,7 @@ defmodule ChartGallery do
 
   def kino(name, opts \\ []) do
     chart = get!(name)
-    theme = Keyword.get(opts, :theme, :dark)
+    theme = Keyword.get(opts, :theme, :light)
     option = Map.merge(chart.option, theme_overrides(theme))
 
     if chart.plugins != [] and not plugins_supported?() do

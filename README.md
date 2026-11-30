@@ -140,8 +140,9 @@ cell to compare light and dark.
 ![KinoECharts gallery](https://raw.githubusercontent.com/Mateus-M-Reis/kino_echarts/main/docs/images/gallery-overview.png)
 
 A few of the 39 bundled examples: line, candlestick, 3D bar and word cloud.
-The full gallery includes every 2D family, the GL/geo charts and the optional
-word cloud/liquid fill extensions.
+The gallery starts in **light** mode to match Livebook's default canvas and the
+**Tema** cell switches it to dark. The full gallery includes every 2D family,
+the GL/geo charts and the optional word cloud/liquid fill extensions.
 
 ## Charts
 

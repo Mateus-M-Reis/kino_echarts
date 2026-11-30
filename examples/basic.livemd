@@ -33,7 +33,7 @@ option = %{
   ]
 }
 
-KinoECharts.new(option, height: 360, theme: "dark")
+KinoECharts.new(option, height: 360, theme: :light)
 ```
 
 ## Candlestick
@@ -58,5 +58,5 @@ candlestick = %{
   ]
 }
 
-KinoECharts.new(candlestick, height: 360, theme: "dark")
+KinoECharts.new(candlestick, height: 360, theme: :light)
 ```

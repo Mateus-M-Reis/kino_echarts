@@ -56,6 +56,20 @@ defmodule ChartGalleryTest do
     end
   end
 
+  test "applies light and dark theme overrides" do
+    light = ChartGallery.kino("Line", theme: :light)
+    dark = ChartGallery.kino("Line", theme: :dark)
+
+    state = :sys.get_state(Kino.JS.DataStore)
+    light_data = state.ref_with_data[light.ref].data
+    dark_data = state.ref_with_data[dark.ref].data
+
+    assert light_data.theme == nil
+    assert light_data.option["backgroundColor"] == "#ffffff"
+    assert dark_data.theme == "dark"
+    assert dark_data.option["backgroundColor"] == "#0b0f14"
+  end
+
   test "the 3D chart enables the GL renderer" do
     chart = Enum.find(ChartGallery.charts(), &(&1.name == "3D bar"))
 

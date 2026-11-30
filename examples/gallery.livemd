@@ -15,7 +15,18 @@ Mix.install([
 ])
 
 Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
+
+theme_input = Kino.Input.select("Tema", [{"Escuro", "dark"}, {"Claro", "light"}], default: "dark")
+
+render_chart = fn name ->
+  ChartGallery.kino(name, theme: Kino.Input.read(theme_input))
+end
+
+theme_input
 ```
+
+Choose **Escuro** or **Claro**, then re-evaluate a chart cell. Each chart is
+independent, so you can compare both themes side by side.
 
 ## Index
 
@@ -33,7 +44,7 @@ end)
 **Cartesian** — Smooth line with an area fill.
 
 ```elixir
-ChartGallery.kino("Line")
+render_chart.("Line")
 ```
 
 
@@ -42,7 +53,7 @@ ChartGallery.kino("Line")
 **Cartesian** — Grouped bars with rounded tops.
 
 ```elixir
-ChartGallery.kino("Bar")
+render_chart.("Bar")
 ```
 
 
@@ -51,7 +62,7 @@ ChartGallery.kino("Bar")
 **Cartesian** — Two-dimensional points.
 
 ```elixir
-ChartGallery.kino("Scatter")
+render_chart.("Scatter")
 ```
 
 
@@ -60,7 +71,7 @@ ChartGallery.kino("Scatter")
 **Cartesian** — Scatter with a ripple effect.
 
 ```elixir
-ChartGallery.kino("Effect scatter")
+render_chart.("Effect scatter")
 ```
 
 
@@ -69,7 +80,7 @@ ChartGallery.kino("Effect scatter")
 **Cartesian** — Matrix of values on two category axes.
 
 ```elixir
-ChartGallery.kino("Heatmap")
+render_chart.("Heatmap")
 ```
 
 
@@ -78,7 +89,7 @@ ChartGallery.kino("Heatmap")
 **Cartesian** — Bars drawn with repeated symbols.
 
 ```elixir
-ChartGallery.kino("Pictorial bar")
+render_chart.("Pictorial bar")
 ```
 
 
@@ -87,7 +98,7 @@ ChartGallery.kino("Pictorial bar")
 **Cartesian** — Trajectories on a cartesian plane.
 
 ```elixir
-ChartGallery.kino("Lines")
+render_chart.("Lines")
 ```
 
 
@@ -96,7 +107,7 @@ ChartGallery.kino("Lines")
 **Cartesian** — Stacked streams over time.
 
 ```elixir
-ChartGallery.kino("Theme river")
+render_chart.("Theme river")
 ```
 
 
@@ -105,7 +116,7 @@ ChartGallery.kino("Theme river")
 **Financial** — OHLC candles with a moving average.
 
 ```elixir
-ChartGallery.kino("Candlestick")
+render_chart.("Candlestick")
 ```
 
 
@@ -114,7 +125,7 @@ ChartGallery.kino("Candlestick")
 **Financial** — Distribution summaries for four groups.
 
 ```elixir
-ChartGallery.kino("Boxplot")
+render_chart.("Boxplot")
 ```
 
 
@@ -123,7 +134,7 @@ ChartGallery.kino("Boxplot")
 **Financial** — Daily values on a calendar.
 
 ```elixir
-ChartGallery.kino("Calendar heatmap")
+render_chart.("Calendar heatmap")
 ```
 
 
@@ -132,7 +143,7 @@ ChartGallery.kino("Calendar heatmap")
 **Circular** — Donut chart with a legend.
 
 ```elixir
-ChartGallery.kino("Pie")
+render_chart.("Pie")
 ```
 
 
@@ -141,7 +152,7 @@ ChartGallery.kino("Pie")
 **Circular** — Multivariate comparison.
 
 ```elixir
-ChartGallery.kino("Radar")
+render_chart.("Radar")
 ```
 
 
@@ -150,7 +161,7 @@ ChartGallery.kino("Radar")
 **Circular** — Single-value gauge.
 
 ```elixir
-ChartGallery.kino("Gauge")
+render_chart.("Gauge")
 ```
 
 
@@ -159,7 +170,7 @@ ChartGallery.kino("Gauge")
 **Circular** — Conversion funnel.
 
 ```elixir
-ChartGallery.kino("Funnel")
+render_chart.("Funnel")
 ```
 
 
@@ -168,7 +179,7 @@ ChartGallery.kino("Funnel")
 **Circular** — Directed flows between categories.
 
 ```elixir
-ChartGallery.kino("Chord")
+render_chart.("Chord")
 ```
 
 
@@ -177,7 +188,7 @@ ChartGallery.kino("Chord")
 **Hierarchy and flow** — Collapsible tree with curved edges.
 
 ```elixir
-ChartGallery.kino("Tree")
+render_chart.("Tree")
 ```
 
 
@@ -186,7 +197,7 @@ ChartGallery.kino("Tree")
 **Hierarchy and flow** — Nested rectangles sized by value.
 
 ```elixir
-ChartGallery.kino("Treemap")
+render_chart.("Treemap")
 ```
 
 
@@ -195,7 +206,7 @@ ChartGallery.kino("Treemap")
 **Hierarchy and flow** — Radial hierarchy.
 
 ```elixir
-ChartGallery.kino("Sunburst")
+render_chart.("Sunburst")
 ```
 
 
@@ -204,7 +215,7 @@ ChartGallery.kino("Sunburst")
 **Hierarchy and flow** — Force-directed network.
 
 ```elixir
-ChartGallery.kino("Graph")
+render_chart.("Graph")
 ```
 
 
@@ -213,7 +224,7 @@ ChartGallery.kino("Graph")
 **Hierarchy and flow** — Weighted flows between nodes.
 
 ```elixir
-ChartGallery.kino("Sankey")
+render_chart.("Sankey")
 ```
 
 
@@ -222,7 +233,7 @@ ChartGallery.kino("Sankey")
 **Hierarchy and flow** — Parallel coordinates for several rows.
 
 ```elixir
-ChartGallery.kino("Parallel")
+render_chart.("Parallel")
 ```
 
 
@@ -231,7 +242,7 @@ ChartGallery.kino("Parallel")
 **Geo and matrix** — GeoJSON map registered at runtime.
 
 ```elixir
-ChartGallery.kino("Map")
+render_chart.("Map")
 ```
 
 
@@ -240,7 +251,7 @@ ChartGallery.kino("Map")
 **Geo and matrix** — ECharts 6 matrix coordinate system.
 
 ```elixir
-ChartGallery.kino("Matrix")
+render_chart.("Matrix")
 ```
 
 
@@ -249,7 +260,7 @@ ChartGallery.kino("Matrix")
 **3D** — Bars on a WebGL grid, powered by echarts-gl.
 
 ```elixir
-ChartGallery.kino("3D bar")
+render_chart.("3D bar")
 ```
 
 
@@ -258,7 +269,7 @@ ChartGallery.kino("3D bar")
 **Extensibility** — Custom series rendered by a JavaScript callback.
 
 ```elixir
-ChartGallery.kino("Custom")
+render_chart.("Custom")
 ```
 
 

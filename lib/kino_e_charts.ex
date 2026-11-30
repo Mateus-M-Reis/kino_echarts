@@ -42,8 +42,8 @@ defmodule KinoECharts do
   ## Options
 
     * `:height` - canvas height in pixels, defaults to `420`
-    * `:theme` - optional ECharts theme, a name such as `"dark"`/`:dark` or a
-      theme map
+    * `:theme` - `:light` (ECharts default light), `:dark` (built-in dark), a
+      custom theme name, or a theme map
     * `:renderer` - `"canvas"` (default) or `"svg"`; SVG can be useful for
       crisp screenshots and printing, canvas is faster for large series
     * `:gl` - set to `true` to load the bundled `echarts-gl` extension for
@@ -171,6 +171,10 @@ defmodule KinoECharts do
   end
 
   defp normalize_theme(nil), do: nil
+  defp normalize_theme(:light), do: nil
+  defp normalize_theme("light"), do: nil
+  defp normalize_theme(:dark), do: "dark"
+  defp normalize_theme("dark"), do: "dark"
   defp normalize_theme(theme) when is_atom(theme), do: Atom.to_string(theme)
   defp normalize_theme(theme), do: theme
 end

@@ -39,6 +39,18 @@ defmodule KinoEChartsTest do
     assert data.maps == %{}
   end
 
+  test "normalizes light and dark presets" do
+    light = KinoECharts.new(@option, theme: :light)
+    dark = KinoECharts.new(@option, theme: :dark)
+    custom = KinoECharts.new(@option, theme: "corporate")
+
+    state = :sys.get_state(Kino.JS.DataStore)
+
+    assert state.ref_with_data[light.ref].data.theme == nil
+    assert state.ref_with_data[dark.ref].data.theme == "dark"
+    assert state.ref_with_data[custom.ref].data.theme == "corporate"
+  end
+
   test "passes the 3D renderer flag to the client" do
     kino = KinoECharts.new(@option, gl: true)
 

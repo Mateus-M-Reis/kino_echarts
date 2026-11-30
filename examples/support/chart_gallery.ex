@@ -69,12 +69,14 @@ defmodule ChartGallery do
       raise ArgumentError, "unknown gallery chart: #{inspect(name)}"
   end
 
-  def kino(name) do
+  def kino(name, opts \\ []) do
     chart = get!(name)
+    theme = Keyword.get(opts, :theme, :dark)
+    option = Map.merge(chart.option, theme_overrides(theme))
 
-    KinoECharts.new(chart.option,
+    KinoECharts.new(option,
       height: chart.height,
-      theme: "dark",
+      theme: theme,
       gl: chart.gl,
       maps: chart.maps,
       functions: chart.functions
@@ -109,25 +111,24 @@ defmodule ChartGallery do
   defp base(option) do
     Map.merge(
       %{
-        "backgroundColor" => "#0b0f14",
         "color" => @colors,
-        "textStyle" => %{"color" => "#cbd5e1"},
         "aria" => %{"enabled" => true}
       },
       option
     )
   end
 
-  defp tooltip(extra) do
-    Map.merge(
-      %{
-        "backgroundColor" => "rgba(15, 23, 42, 0.96)",
-        "borderColor" => "#334155",
-        "textStyle" => %{"color" => "#e2e8f0", "fontSize" => 12}
-      },
-      extra
-    )
+  defp tooltip(extra), do: extra
+
+  defp theme_overrides(theme) when theme in [:light, "light"] do
+    %{"backgroundColor" => "#ffffff", "textStyle" => %{"color" => "#0f172a"}}
   end
+
+  defp theme_overrides(theme) when theme in [:dark, "dark"] do
+    %{"backgroundColor" => "#0b0f14", "textStyle" => %{"color" => "#cbd5e1"}}
+  end
+
+  defp theme_overrides(_theme), do: %{}
 
   defp feature(name, x0, y0, x1, y1) do
     %{
@@ -515,7 +516,7 @@ defmodule ChartGallery do
         "left" => 40,
         "right" => 20,
         "bottom" => 20,
-        "itemStyle" => %{"borderWidth" => 1, "borderColor" => "#1e293b", "color" => "#0b0f14"},
+        "itemStyle" => %{"borderWidth" => 1, "borderColor" => "#1e293b", "color" => "transparent"},
         "dayLabel" => %{"color" => "#94a3b8"},
         "monthLabel" => %{"color" => "#94a3b8"},
         "yearLabel" => %{"color" => "#94a3b8"}

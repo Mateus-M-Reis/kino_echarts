@@ -48,6 +48,9 @@ defmodule ChartGalleryTest do
     kino = ChartGallery.kino("Line")
     assert kino.module == KinoECharts
 
+    light = ChartGallery.kino("Line", theme: :light)
+    assert light.module == KinoECharts
+
     assert_raise ArgumentError, ~r/unknown gallery chart/, fn ->
       ChartGallery.kino("Missing")
     end

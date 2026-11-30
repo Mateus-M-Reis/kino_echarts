@@ -13,7 +13,7 @@ supports. The ECharts 6 bundle is vendored, so charts work offline.
 Once published on Hex:
 
 ```elixir
-Mix.install([{:kino_echarts, "~> 0.4"}])
+Mix.install([{:kino_echarts, "~> 0.5"}])
 ```
 
 Until then, install straight from GitHub:
@@ -21,7 +21,7 @@ Until then, install straight from GitHub:
 ```elixir
 Mix.install([
   {:kino, "~> 0.19"},
-  {:kino_echarts, github: "Mateus-M-Reis/kino_echarts", tag: "v0.4.1"}
+  {:kino_echarts, github: "Mateus-M-Reis/kino_echarts", tag: "v0.5.0"}
 ])
 ```
 
@@ -131,6 +131,15 @@ KinoECharts.new(
 Functions are compiled with `new Function` in the browser. Only pass trusted
 code, just like any other Livebook cell.
 
+## Themes
+
+`KinoECharts` accepts `theme: :light` and `theme: :dark` out of the box.
+`:light` uses the ECharts default palette and `:dark` uses the built-in dark
+theme. Custom theme names and theme maps are passed through to `echarts.init/3`.
+
+The gallery notebook has a **Tema** selector; change it and re-evaluate a chart
+cell to compare light and dark.
+
 ## Charts
 
 The gallery covers every built-in 2D chart family in ECharts 6:
@@ -160,7 +169,7 @@ loaded when a chart uses `gl: true`, so 2D charts do not pay for it.
 | Option | Default | Description |
 |---|---|---|
 | `:height` | `420` | Chart height in pixels. |
-| `:theme` | `nil` | ECharts theme, such as `"dark"` or `:dark`. |
+| `:theme` | `nil` | `:light` (default), `:dark`, a custom theme name, or a theme map. |
 | `:renderer` | `"canvas"` | `"canvas"` or `"svg"`. SVG is useful for printing and crisp screenshots. |
 | `:gl` | `false` | Load `echarts-gl` for 3D series. |
 | `:maps` | `%{}` | Map of `name => GeoJSON` registered before rendering, for `map` series. |

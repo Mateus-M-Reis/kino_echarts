@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 - 2026-11-30
+
+- Add explicit `:light` and `:dark` theme presets.
+- Add a Tema selector to the gallery and theme-neutral chart fixtures.
+
 ## 0.4.1 - 2026-11-29
 
 - Render the gallery one chart per Livebook cell, with a `ChartGallery.kino/1`

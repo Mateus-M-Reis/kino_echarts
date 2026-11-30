@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1 - 2026-11-30
+
+- Reject `gl: true` with the SVG renderer; WebGL requires canvas.
+- Default the example gallery to Livebook's light theme.
+- Add the gallery overview screenshot and light/dark setup docs.
+- Add a Playwright visual smoke workflow for all 39 charts.
+
 ## 0.7.0 - 2026-11-30
 
 - Add optional `wordCloud` and `liquidFill` extensions, loaded on demand with

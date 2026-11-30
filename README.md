@@ -216,6 +216,12 @@ mix deps.get
 mix format --check-formatted
 mix test
 mix docs
+
+# Browser smoke for all 39 charts (Chromium + WebGL)
+mix run visual/generate.exs
+cd visual && npm ci --include=dev
+npx playwright install chromium
+npx playwright test
 ```
 
 Comments in the fixtures explain **why** an option or data shape is there

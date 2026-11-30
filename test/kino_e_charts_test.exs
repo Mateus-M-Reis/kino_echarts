@@ -70,6 +70,12 @@ defmodule KinoEChartsTest do
     end
   end
 
+  test "rejects SVG for the GL renderer" do
+    assert_raise ArgumentError, ~r/requires the canvas renderer/, fn ->
+      KinoECharts.new(@option, gl: true, renderer: "svg")
+    end
+  end
+
   test "passes the 3D renderer flag to the client" do
     kino = KinoECharts.new(@option, gl: true)
 

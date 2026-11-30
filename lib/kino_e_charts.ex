@@ -46,7 +46,8 @@ defmodule KinoECharts do
     * `:theme` - `:light` (ECharts default light), `:dark` (built-in dark), a
       custom theme name, or a theme map
     * `:renderer` - `"canvas"` (default) or `"svg"`; SVG can be useful for
-      crisp screenshots and printing, canvas is faster for large series
+      crisp screenshots and printing, canvas is faster for large series.
+      ECharts GL (`:gl`) requires canvas
     * `:gl` - set to `true` to load the bundled `echarts-gl` extension for
       `bar3D`, `scatter3D`, `line3D`, `surface`, `globe`, `map3D`, `lines3D`,
       `polygons3D`, `scatterGL`, `graphGL` and `flowGL` charts
@@ -140,6 +141,11 @@ defmodule KinoECharts do
 
     unless is_boolean(gl) do
       raise ArgumentError, "expected :gl to be a boolean, got: #{inspect(gl)}"
+    end
+
+    if gl and renderer == "svg" do
+      raise ArgumentError,
+            "ECharts GL requires the canvas renderer; got renderer: \"svg\" with gl: true"
     end
 
     unless Enum.all?(plugins, &(&1 in @plugins)) do

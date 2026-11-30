@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 - 2026-11-29
+
+- Add optional `:gl` support with a vendored `echarts-gl` 2.1.0 bundle.
+- Add a 3D bar chart to the gallery (26 chart families total).
+- Load the GL bundle only for charts that request it.
+
 ## 0.3.0 - 2026-11-29
 
 - Add `:functions` for JavaScript callbacks referenced by

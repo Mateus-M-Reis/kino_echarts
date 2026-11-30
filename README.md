@@ -13,7 +13,7 @@ supports. The ECharts 6 bundle is vendored, so charts work offline.
 Once published on Hex:
 
 ```elixir
-Mix.install([{:kino_echarts, "~> 0.3"}])
+Mix.install([{:kino_echarts, "~> 0.4"}])
 ```
 
 Until then, install straight from GitHub:
@@ -142,14 +142,16 @@ The gallery covers every built-in 2D chart family in ECharts 6:
 - hierarchy and flow: tree, treemap, sunburst, graph, sankey, parallel;
 - geo and matrix: map, matrix;
 - extensibility: custom series with a JavaScript `renderItem`, passed through
-  the `:functions` option.
+  the `:functions` option;
+- 3D: `bar3D`, `line3D`, `scatter3D`, `surface`, `map3D`, `globe`, `lines3D`
+  and the GL series, loaded on demand with `gl: true`.
 
 See the
 [gallery notebook](https://github.com/Mateus-M-Reis/kino_echarts/blob/main/examples/gallery.livemd)
 for a rendered example of each one.
 
-3D charts (`bar3D`, `map3D`, `globe`, ...) belong to the separate
-`echarts-gl` bundle, which is not vendored here.
+The optional `echarts-gl` bundle is vendored in `priv/static`. It is only
+loaded when a chart uses `gl: true`, so 2D charts do not pay for it.
 
 ## Options
 
@@ -160,6 +162,7 @@ for a rendered example of each one.
 | `:height` | `420` | Chart height in pixels. |
 | `:theme` | `nil` | ECharts theme, such as `"dark"` or `:dark`. |
 | `:renderer` | `"canvas"` | `"canvas"` or `"svg"`. SVG is useful for printing and crisp screenshots. |
+| `:gl` | `false` | Load `echarts-gl` for 3D series. |
 | `:maps` | `%{}` | Map of `name => GeoJSON` registered before rendering, for `map` series. |
 | `:functions` | `%{}` | Map of callback name to JavaScript source, referenced in the option as `%{"$function" => "name"}`. |
 

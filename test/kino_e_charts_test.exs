@@ -35,7 +35,17 @@ defmodule KinoEChartsTest do
     assert data.height == 420
     assert data.theme == nil
     assert data.renderer == "canvas"
+    assert data.gl == false
     assert data.maps == %{}
+  end
+
+  test "passes the 3D renderer flag to the client" do
+    kino = KinoECharts.new(@option, gl: true)
+
+    state = :sys.get_state(Kino.JS.DataStore)
+    %{data: data} = state.ref_with_data[kino.ref]
+
+    assert data.gl == true
   end
 
   test "passes GeoJSON maps and theme maps to the client" do
@@ -94,6 +104,10 @@ defmodule KinoEChartsTest do
     assert_raise ArgumentError, ~r/:functions/, fn ->
       KinoECharts.new(@option, functions: %{"renderItem" => :not_source})
     end
+
+    assert_raise ArgumentError, ~r/:gl/, fn ->
+      KinoECharts.new(@option, gl: :yes)
+    end
   end
 
   test "packages both the client entrypoint and the ECharts bundle" do
@@ -106,5 +120,6 @@ defmodule KinoEChartsTest do
 
     assert "main.js" in files
     assert "echarts.min.js" in files
+    assert "echarts-gl.min.js" in files
   end
 end

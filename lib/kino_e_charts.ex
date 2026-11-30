@@ -46,6 +46,8 @@ defmodule KinoECharts do
       theme map
     * `:renderer` - `"canvas"` (default) or `"svg"`; SVG can be useful for
       crisp screenshots and printing, canvas is faster for large series
+    * `:gl` - set to `true` to load the bundled `echarts-gl` extension for
+      `bar3D`, `scatter3D`, `line3D`, `surface`, `map3D` and `globe` series
     * `:maps` - map of `name => GeoJSON` registered with ECharts before the
       option is applied. Use this for `map` series
     * `:functions` - map of callback name to JavaScript function source. Use
@@ -98,12 +100,14 @@ defmodule KinoECharts do
         height: @default_height,
         theme: nil,
         renderer: @default_renderer,
+        gl: false,
         maps: %{},
         functions: %{}
       )
 
     height = opts[:height]
     renderer = opts[:renderer]
+    gl = opts[:gl]
     maps = opts[:maps]
     functions = opts[:functions]
     theme = normalize_theme(opts[:theme])
@@ -120,6 +124,10 @@ defmodule KinoECharts do
     unless is_nil(theme) or is_binary(theme) or is_map(theme) do
       raise ArgumentError,
             "expected :theme to be a string, atom or map, got: #{inspect(theme)}"
+    end
+
+    unless is_boolean(gl) do
+      raise ArgumentError, "expected :gl to be a boolean, got: #{inspect(gl)}"
     end
 
     unless is_map(maps) do
@@ -140,6 +148,7 @@ defmodule KinoECharts do
       height: height,
       theme: theme,
       renderer: renderer,
+      gl: gl,
       maps: maps,
       functions: functions
     })

@@ -47,6 +47,14 @@ defmodule ChartGallery do
       ),
       chart("Matrix", "Geo and matrix", "ECharts 6 matrix coordinate system.", matrix()),
       chart(
+        "3D bar",
+        "3D",
+        "Bars on a WebGL grid, powered by echarts-gl.",
+        bar_3d(),
+        gl: true,
+        height: 420
+      ),
+      chart(
         "Custom",
         "Extensibility",
         "Custom series rendered by a JavaScript callback.",
@@ -75,6 +83,7 @@ defmodule ChartGallery do
       description: description,
       option: option,
       height: Keyword.get(attrs, :height, 340),
+      gl: Keyword.get(attrs, :gl, false),
       maps: Keyword.get(attrs, :maps, %{}),
       functions: Keyword.get(attrs, :functions, %{})
     }
@@ -926,6 +935,39 @@ defmodule ChartGallery do
             ["B2", "V", 70]
           ],
           "label" => %{"show" => true}
+        }
+      ]
+    })
+  end
+
+  defp bar_3d do
+    base(%{
+      "tooltip" => %{},
+      "xAxis3D" => %{"type" => "category", "data" => ["A", "B", "C", "D"]},
+      "yAxis3D" => %{"type" => "category", "data" => ["2024", "2025"]},
+      "zAxis3D" => %{"type" => "value"},
+      "grid3D" => %{
+        "boxWidth" => 100,
+        "boxDepth" => 60,
+        "boxHeight" => 60,
+        "viewControl" => %{"distance" => 190, "autoRotate" => false}
+      },
+      "series" => [
+        %{
+          "type" => "bar3D",
+          "data" => [
+            [0, 0, 10],
+            [1, 0, 18],
+            [2, 0, 14],
+            [3, 0, 22],
+            [0, 1, 15],
+            [1, 1, 12],
+            [2, 1, 20],
+            [3, 1, 16]
+          ],
+          "shading" => "lambert",
+          "itemStyle" => %{"opacity" => 0.9},
+          "label" => %{"show" => false}
         }
       ]
     })

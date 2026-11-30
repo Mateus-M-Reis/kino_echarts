@@ -4,7 +4,7 @@ defmodule ChartGalleryTest do
   use ExUnit.Case, async: true
 
   @expected_series ~w(
-    bar boxplot candlestick chord custom effectScatter funnel gauge graph
+    bar bar3D boxplot candlestick chord custom effectScatter funnel gauge graph
     heatmap line lines map parallel pictorialBar pie radar sankey scatter
     sunburst themeRiver tree treemap
   )
@@ -12,7 +12,7 @@ defmodule ChartGalleryTest do
   test "all gallery charts are well-formed option maps" do
     charts = ChartGallery.charts()
 
-    assert length(charts) == 25
+    assert length(charts) == 26
 
     Enum.each(charts, fn chart ->
       assert is_binary(chart.name)
@@ -23,6 +23,7 @@ defmodule ChartGalleryTest do
       assert is_integer(chart.height) and chart.height > 0
       assert is_map(chart.maps)
       assert is_map(chart.functions)
+      assert is_boolean(chart.gl)
     end)
   end
 
@@ -41,6 +42,13 @@ defmodule ChartGalleryTest do
     assert Map.has_key?(map_chart.maps, "gallery-map")
     assert map_chart.maps["gallery-map"]["type"] == "FeatureCollection"
     assert length(map_chart.maps["gallery-map"]["features"]) == 4
+  end
+
+  test "the 3D chart enables the GL renderer" do
+    chart = Enum.find(ChartGallery.charts(), &(&1.name == "3D bar"))
+
+    assert chart.gl
+    assert [%{"type" => "bar3D"}] = chart.option["series"]
   end
 
   test "the custom chart carries a renderItem callback" do

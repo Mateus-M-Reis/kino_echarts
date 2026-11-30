@@ -1,7 +1,7 @@
 KinoECharts
 Copyright 2026 Mateus M. Reis
 
-This product includes Apache ECharts 6.1.0.
+This product includes Apache ECharts 6.1.0 and Apache ECharts GL 2.1.0.
 
 Apache ECharts
 Copyright 2017-2026 The Apache Software Foundation
@@ -16,3 +16,4 @@ CONDITIONS OF ANY KIND, either express or implied. See the License for the
 specific language governing permissions and limitations under the License.
 
 Apache ECharts source: https://github.com/apache/echarts
+Apache ECharts GL source: https://github.com/ecomfe/echarts-gl

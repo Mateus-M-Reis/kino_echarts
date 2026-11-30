@@ -7,6 +7,7 @@
 
 export async function init(ctx, data) {
   await ctx.importJS("echarts.min.js")
+  if (data.gl) await ctx.importJS("echarts-gl.min.js")
 
   const root = ctx.root
   disposePrevious(root)

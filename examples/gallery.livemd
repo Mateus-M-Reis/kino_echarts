@@ -52,6 +52,7 @@ Enum.each(charts, fn chart ->
   KinoECharts.render(chart.option,
     height: chart.height,
     theme: "dark",
+    gl: chart.gl,
     maps: chart.maps,
     functions: chart.functions
   )
@@ -67,5 +68,5 @@ end)
 - `custom` series use the `:functions` option. The option stores a
   `%{"$function" => "name"}` marker and the matching JavaScript is compiled
   in the browser.
-- 3D charts belong to `echarts-gl`, a separate bundle from the core ECharts
-  build vendored here.
+- 3D charts set `gl: true`; the client then loads the bundled `echarts-gl`
+  extension. The gallery includes a `bar3D` example.

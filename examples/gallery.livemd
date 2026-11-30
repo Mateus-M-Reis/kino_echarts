@@ -1,10 +1,12 @@
 # KinoECharts gallery
 
-This notebook renders every built-in ECharts chart family that can be
-described by an option map: cartesian, financial, circular, hierarchical,
-flow and geo/matrix charts.
+Every built-in ECharts 2D chart family, plus an optional 3D example, rendered
+one cell at a time.
 
 ## Setup
+
+Run this cell once. It installs the local package and loads the gallery
+fixtures.
 
 ```elixir
 Mix.install([
@@ -18,55 +20,257 @@ Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
 ## Index
 
 ```elixir
-charts = ChartGallery.charts()
-
-Kino.DataTable.new(
-  Enum.map(charts, fn chart ->
-    %{
-      "category" => chart.category,
-      "chart" => chart.name,
-      "height" => chart.height
-    }
-  end)
-)
+ChartGallery.charts()
+|> Enum.map(fn chart ->
+  %{"category" => chart.category, "chart" => chart.name, "height" => chart.height}
+end)
+|> Kino.DataTable.new()
 ```
 
-## All charts
 
-Each block below is a plain ECharts option. The `maps` key is only used by the
-map chart, where `KinoECharts` registers the GeoJSON before creating the
-instance.
+## Line
+
+**Cartesian** — Smooth line with an area fill.
 
 ```elixir
-charts = ChartGallery.charts()
-
-Enum.each(charts, fn chart ->
-  Kino.render(
-    Kino.Markdown.new("""
-    ## #{chart.name}
-
-    **#{chart.category}** — #{chart.description}
-    """)
-  )
-
-  KinoECharts.render(chart.option,
-    height: chart.height,
-    theme: "dark",
-    gl: chart.gl,
-    maps: chart.maps,
-    functions: chart.functions
-  )
-end)
+ChartGallery.kino("Line")
 ```
+
+
+## Bar
+
+**Cartesian** — Grouped bars with rounded tops.
+
+```elixir
+ChartGallery.kino("Bar")
+```
+
+
+## Scatter
+
+**Cartesian** — Two-dimensional points.
+
+```elixir
+ChartGallery.kino("Scatter")
+```
+
+
+## Effect scatter
+
+**Cartesian** — Scatter with a ripple effect.
+
+```elixir
+ChartGallery.kino("Effect scatter")
+```
+
+
+## Heatmap
+
+**Cartesian** — Matrix of values on two category axes.
+
+```elixir
+ChartGallery.kino("Heatmap")
+```
+
+
+## Pictorial bar
+
+**Cartesian** — Bars drawn with repeated symbols.
+
+```elixir
+ChartGallery.kino("Pictorial bar")
+```
+
+
+## Lines
+
+**Cartesian** — Trajectories on a cartesian plane.
+
+```elixir
+ChartGallery.kino("Lines")
+```
+
+
+## Theme river
+
+**Cartesian** — Stacked streams over time.
+
+```elixir
+ChartGallery.kino("Theme river")
+```
+
+
+## Candlestick
+
+**Financial** — OHLC candles with a moving average.
+
+```elixir
+ChartGallery.kino("Candlestick")
+```
+
+
+## Boxplot
+
+**Financial** — Distribution summaries for four groups.
+
+```elixir
+ChartGallery.kino("Boxplot")
+```
+
+
+## Calendar heatmap
+
+**Financial** — Daily values on a calendar.
+
+```elixir
+ChartGallery.kino("Calendar heatmap")
+```
+
+
+## Pie
+
+**Circular** — Donut chart with a legend.
+
+```elixir
+ChartGallery.kino("Pie")
+```
+
+
+## Radar
+
+**Circular** — Multivariate comparison.
+
+```elixir
+ChartGallery.kino("Radar")
+```
+
+
+## Gauge
+
+**Circular** — Single-value gauge.
+
+```elixir
+ChartGallery.kino("Gauge")
+```
+
+
+## Funnel
+
+**Circular** — Conversion funnel.
+
+```elixir
+ChartGallery.kino("Funnel")
+```
+
+
+## Chord
+
+**Circular** — Directed flows between categories.
+
+```elixir
+ChartGallery.kino("Chord")
+```
+
+
+## Tree
+
+**Hierarchy and flow** — Collapsible tree with curved edges.
+
+```elixir
+ChartGallery.kino("Tree")
+```
+
+
+## Treemap
+
+**Hierarchy and flow** — Nested rectangles sized by value.
+
+```elixir
+ChartGallery.kino("Treemap")
+```
+
+
+## Sunburst
+
+**Hierarchy and flow** — Radial hierarchy.
+
+```elixir
+ChartGallery.kino("Sunburst")
+```
+
+
+## Graph
+
+**Hierarchy and flow** — Force-directed network.
+
+```elixir
+ChartGallery.kino("Graph")
+```
+
+
+## Sankey
+
+**Hierarchy and flow** — Weighted flows between nodes.
+
+```elixir
+ChartGallery.kino("Sankey")
+```
+
+
+## Parallel
+
+**Hierarchy and flow** — Parallel coordinates for several rows.
+
+```elixir
+ChartGallery.kino("Parallel")
+```
+
+
+## Map
+
+**Geo and matrix** — GeoJSON map registered at runtime.
+
+```elixir
+ChartGallery.kino("Map")
+```
+
+
+## Matrix
+
+**Geo and matrix** — ECharts 6 matrix coordinate system.
+
+```elixir
+ChartGallery.kino("Matrix")
+```
+
+
+## 3D bar
+
+**3D** — Bars on a WebGL grid, powered by echarts-gl.
+
+```elixir
+ChartGallery.kino("3D bar")
+```
+
+
+## Custom
+
+**Extensibility** — Custom series rendered by a JavaScript callback.
+
+```elixir
+ChartGallery.kino("Custom")
+```
+
 
 ## Notes
 
-- All built-in 2D series are covered: line, bar, pie, scatter,
-  effectScatter, radar, candlestick, boxplot, heatmap, map, tree, treemap,
-  sunburst, graph, gauge, funnel, parallel, sankey, pictorialBar,
-  themeRiver, lines, calendar, chord, matrix and custom.
-- `custom` series use the `:functions` option. The option stores a
-  `%{"$function" => "name"}` marker and the matching JavaScript is compiled
-  in the browser.
+- All built-in 2D series are covered: line, bar, pie, scatter, effectScatter,
+  radar, candlestick, boxplot, heatmap, map, tree, treemap, sunburst, graph,
+  gauge, funnel, parallel, sankey, pictorialBar, themeRiver, lines, calendar,
+  chord, matrix and custom.
+- `custom` series use the `:functions` option; the option stores a
+  `%{"$function" => "name"}` marker and the client compiles the JavaScript.
 - 3D charts set `gl: true`; the client then loads the bundled `echarts-gl`
   extension. The gallery includes a `bar3D` example.
+- Each chart is its own cell, so a failure in one example does not take down
+  the rest of the gallery.

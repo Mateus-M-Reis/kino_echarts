@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 - 2026-11-29
+
+- Render the gallery one chart per Livebook cell, with a `ChartGallery.kino/1`
+  helper and an index table.
+
 ## 0.4.0 - 2026-11-29
 
 - Add optional `:gl` support with a vendored `echarts-gl` 2.1.0 bundle.

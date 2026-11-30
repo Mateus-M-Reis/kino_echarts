@@ -64,6 +64,23 @@ defmodule ChartGallery do
     ]
   end
 
+  def get!(name) do
+    Enum.find(charts(), &(&1.name == name)) ||
+      raise ArgumentError, "unknown gallery chart: #{inspect(name)}"
+  end
+
+  def kino(name) do
+    chart = get!(name)
+
+    KinoECharts.new(chart.option,
+      height: chart.height,
+      theme: "dark",
+      gl: chart.gl,
+      maps: chart.maps,
+      functions: chart.functions
+    )
+  end
+
   def map_geo_json do
     %{
       "type" => "FeatureCollection",

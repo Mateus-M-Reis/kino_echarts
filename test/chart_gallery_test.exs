@@ -44,6 +44,15 @@ defmodule ChartGalleryTest do
     assert length(map_chart.maps["gallery-map"]["features"]) == 4
   end
 
+  test "kino/1 builds a kino for any gallery chart" do
+    kino = ChartGallery.kino("Line")
+    assert kino.module == KinoECharts
+
+    assert_raise ArgumentError, ~r/unknown gallery chart/, fn ->
+      ChartGallery.kino("Missing")
+    end
+  end
+
   test "the 3D chart enables the GL renderer" do
     chart = Enum.find(ChartGallery.charts(), &(&1.name == "3D bar"))
 

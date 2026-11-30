@@ -57,6 +57,26 @@ defmodule ChartGalleryTest do
     end
   end
 
+  @gl_charts [
+    "3D bar",
+    "3D scatter",
+    "3D line",
+    "3D surface",
+    "Globe",
+    "3D map",
+    "3D lines",
+    "3D polygons",
+    "Scatter GL",
+    "Graph GL",
+    "Flow GL"
+  ]
+
+  test "every WebGL chart opts into the GL bundle" do
+    Enum.each(@gl_charts, fn name ->
+      assert ChartGallery.get!(name).gl, "#{name} must set gl: true"
+    end)
+  end
+
   test "applies light and dark theme overrides" do
     light = ChartGallery.kino("Line", theme: :light)
     dark = ChartGallery.kino("Line", theme: :dark)

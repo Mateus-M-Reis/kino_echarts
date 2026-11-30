@@ -23,7 +23,7 @@ Run this cell once. Choose **Escuro** or **Claro**, then re-evaluate a chart
 cell. Each chart is independent, so you can compare both themes side by side.
 
 ```elixir
-theme_input = Kino.Input.select("Tema", [{"Escuro", "dark"}, {"Claro", "light"}], default: "dark")
+theme_input = Kino.Input.select("Tema", [{"dark", "Escuro"}, {"light", "Claro"}], default: "dark")
 
 render_chart = fn name ->
   ChartGallery.kino(name, theme: Kino.Input.read(theme_input))

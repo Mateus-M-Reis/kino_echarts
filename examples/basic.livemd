@@ -1,7 +1,7 @@
 # KinoECharts demo
 
 ```elixir
-Mix.install([{:kino_echarts, "~> 0.6"}])
+Mix.install([{:kino_echarts, "~> 0.7"}])
 ```
 
 ## Sobre

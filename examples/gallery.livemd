@@ -3,7 +3,7 @@
 ```elixir
 Mix.install([
   {:kino, "~> 0.19"},
-  {:kino_echarts, "~> 0.6"}
+  {:kino_echarts, "~> 0.7"}
 ])
 
 Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
@@ -23,7 +23,7 @@ Run this cell once. Choose **Escuro** or **Claro**, then re-evaluate a chart
 cell. Each chart is independent, so you can compare both themes side by side.
 
 ```elixir
-theme_input = Kino.Input.select("Tema", [{"dark", "Escuro"}, {"light", "Claro"}], default: "dark")
+theme_input = Kino.Input.select("Tema", [{"dark", "Escuro"}, {"light", "Claro"}], default: "light")
 
 render_chart = fn name ->
   ChartGallery.kino(name, theme: Kino.Input.read(theme_input))

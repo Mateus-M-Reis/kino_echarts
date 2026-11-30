@@ -9,6 +9,8 @@ Mix.install([
 Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
 ```
 
+## Sobre
+
 Every built-in ECharts 2D and 3D/GL chart family, rendered one cell at a time.
 The setup cell installs the package and loads the fixtures from this checkout.
 

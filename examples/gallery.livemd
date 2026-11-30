@@ -4,13 +4,13 @@ Every built-in ECharts 2D and 3D/GL chart family, rendered one cell at a time.
 
 ## Setup
 
-Run this cell once. It installs the local package and loads the gallery
-fixtures.
+Run this cell once. It installs `kino_echarts` from Hex and loads the
+gallery fixtures from this checkout.
 
 ```elixir
 Mix.install([
   {:kino, "~> 0.19"},
-  {:kino_echarts, path: Path.expand("..", __DIR__)}
+  {:kino_echarts, "~> 0.6"}
 ])
 
 Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
@@ -37,7 +37,6 @@ end)
 |> Kino.DataTable.new()
 ```
 
-
 ## Line
 
 **Cartesian** — Smooth line with an area fill.
@@ -45,7 +44,6 @@ end)
 ```elixir
 render_chart.("Line")
 ```
-
 
 ## Bar
 
@@ -55,7 +53,6 @@ render_chart.("Line")
 render_chart.("Bar")
 ```
 
-
 ## Scatter
 
 **Cartesian** — Two-dimensional points.
@@ -63,7 +60,6 @@ render_chart.("Bar")
 ```elixir
 render_chart.("Scatter")
 ```
-
 
 ## Effect scatter
 
@@ -73,7 +69,6 @@ render_chart.("Scatter")
 render_chart.("Effect scatter")
 ```
 
-
 ## Heatmap
 
 **Cartesian** — Matrix of values on two category axes.
@@ -81,7 +76,6 @@ render_chart.("Effect scatter")
 ```elixir
 render_chart.("Heatmap")
 ```
-
 
 ## Pictorial bar
 
@@ -91,7 +85,6 @@ render_chart.("Heatmap")
 render_chart.("Pictorial bar")
 ```
 
-
 ## Lines
 
 **Cartesian** — Trajectories on a cartesian plane.
@@ -99,7 +92,6 @@ render_chart.("Pictorial bar")
 ```elixir
 render_chart.("Lines")
 ```
-
 
 ## Theme river
 
@@ -109,7 +101,6 @@ render_chart.("Lines")
 render_chart.("Theme river")
 ```
 
-
 ## Candlestick
 
 **Financial** — OHLC candles with a moving average.
@@ -117,7 +108,6 @@ render_chart.("Theme river")
 ```elixir
 render_chart.("Candlestick")
 ```
-
 
 ## Boxplot
 
@@ -127,7 +117,6 @@ render_chart.("Candlestick")
 render_chart.("Boxplot")
 ```
 
-
 ## Calendar heatmap
 
 **Financial** — Daily values on a calendar.
@@ -135,7 +124,6 @@ render_chart.("Boxplot")
 ```elixir
 render_chart.("Calendar heatmap")
 ```
-
 
 ## Pie
 
@@ -145,7 +133,6 @@ render_chart.("Calendar heatmap")
 render_chart.("Pie")
 ```
 
-
 ## Radar
 
 **Circular** — Multivariate comparison.
@@ -153,7 +140,6 @@ render_chart.("Pie")
 ```elixir
 render_chart.("Radar")
 ```
-
 
 ## Gauge
 
@@ -163,7 +149,6 @@ render_chart.("Radar")
 render_chart.("Gauge")
 ```
 
-
 ## Funnel
 
 **Circular** — Conversion funnel.
@@ -171,7 +156,6 @@ render_chart.("Gauge")
 ```elixir
 render_chart.("Funnel")
 ```
-
 
 ## Chord
 
@@ -181,7 +165,6 @@ render_chart.("Funnel")
 render_chart.("Chord")
 ```
 
-
 ## Tree
 
 **Hierarchy and flow** — Collapsible tree with curved edges.
@@ -189,7 +172,6 @@ render_chart.("Chord")
 ```elixir
 render_chart.("Tree")
 ```
-
 
 ## Treemap
 
@@ -199,7 +181,6 @@ render_chart.("Tree")
 render_chart.("Treemap")
 ```
 
-
 ## Sunburst
 
 **Hierarchy and flow** — Radial hierarchy.
@@ -207,7 +188,6 @@ render_chart.("Treemap")
 ```elixir
 render_chart.("Sunburst")
 ```
-
 
 ## Graph
 
@@ -217,7 +197,6 @@ render_chart.("Sunburst")
 render_chart.("Graph")
 ```
 
-
 ## Sankey
 
 **Hierarchy and flow** — Weighted flows between nodes.
@@ -225,7 +204,6 @@ render_chart.("Graph")
 ```elixir
 render_chart.("Sankey")
 ```
-
 
 ## Parallel
 
@@ -235,7 +213,6 @@ render_chart.("Sankey")
 render_chart.("Parallel")
 ```
 
-
 ## Map
 
 **Geo and matrix** — GeoJSON map registered at runtime.
@@ -243,7 +220,6 @@ render_chart.("Parallel")
 ```elixir
 render_chart.("Map")
 ```
-
 
 ## Matrix
 
@@ -253,7 +229,6 @@ render_chart.("Map")
 render_chart.("Matrix")
 ```
 
-
 ## 3D bar
 
 **3D** — Bars on a WebGL grid, powered by echarts-gl.
@@ -261,7 +236,6 @@ render_chart.("Matrix")
 ```elixir
 render_chart.("3D bar")
 ```
-
 
 ## 3D scatter
 
@@ -351,18 +325,17 @@ render_chart.("Flow GL")
 render_chart.("Custom")
 ```
 
-
 ## Notes
 
-- All built-in 2D series are covered: line, bar, pie, scatter, effectScatter,
+* All built-in 2D series are covered: line, bar, pie, scatter, effectScatter,
   radar, candlestick, boxplot, heatmap, map, tree, treemap, sunburst, graph,
   gauge, funnel, parallel, sankey, pictorialBar, themeRiver, lines, calendar,
   chord, matrix and custom.
-- All echarts-gl chart types are covered: bar3D, scatter3D, line3D, surface,
+* All echarts-gl chart types are covered: bar3D, scatter3D, line3D, surface,
   globe, map3D, lines3D, polygons3D, scatterGL, graphGL and flowGL.
-- `custom` series use the `:functions` option; the option stores a
+* `custom` series use the `:functions` option; the option stores a
   `%{"$function" => "name"}` marker and the client compiles the JavaScript.
-- 3D charts set `gl: true`; the client then loads the bundled `echarts-gl`
+* 3D charts set `gl: true`; the client then loads the bundled `echarts-gl`
   extension only when needed.
-- Each chart is its own cell, so a failure in one example does not take down
+* Each chart is its own cell, so a failure in one example does not take down
   the rest of the gallery.

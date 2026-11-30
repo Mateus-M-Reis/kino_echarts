@@ -1,12 +1,13 @@
 # KinoECharts demo
 
-A minimal Livebook notebook for the local `kino_echarts` checkout. Run
-`livebook server examples` from the repository root.
+A minimal Livebook notebook that installs `kino_echarts` from Hex. Run
+`livebook server examples` from the repository root, or open this file in
+Livebook directly.
 
 For every supported chart family, open [gallery.livemd](gallery.livemd).
 
 ```elixir
-Mix.install([{:kino_echarts, path: Path.expand("..", __DIR__)}])
+Mix.install([{:kino_echarts, "~> 0.6"}])
 ```
 
 ## Line chart

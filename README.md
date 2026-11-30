@@ -10,19 +10,14 @@ supports. The ECharts 6 bundle is vendored, so charts work offline.
 
 ## Installation
 
-Once published on Hex:
-
 ```elixir
 Mix.install([{:kino_echarts, "~> 0.6"}])
 ```
 
-Until then, install straight from GitHub:
+For development against a checkout:
 
 ```elixir
-Mix.install([
-  {:kino, "~> 0.19"},
-  {:kino_echarts, github: "Mateus-M-Reis/kino_echarts", tag: "v0.6.0"}
-])
+Mix.install([{:kino_echarts, path: "/path/to/kino_echarts"}])
 ```
 
 ## Usage

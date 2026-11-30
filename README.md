@@ -169,6 +169,17 @@ loaded when a chart uses `gl: true`, so 2D charts do not pay for it.
 The option map can use atom or string keys. It is JSON-encoded before being
 sent to the browser, so all values must be JSON-encodable.
 
+## Troubleshooting
+
+- **Blank output**: run the setup cell and wait for `Mix.install/2` to finish
+  compiling the package. Re-run the chart cell afterwards.
+- **Map is blank**: make sure the series' `map` name matches a key in
+  `:maps`, and that the value is a valid GeoJSON `FeatureCollection`.
+- **3D is blank**: pass `gl: true` and use a browser with WebGL enabled.
+- **Custom series fails**: every `%{"$function" => "name"}` marker needs a
+  matching entry in `:functions`; the client renders JavaScript errors in red
+  inside the kino.
+
 ## Security
 
 Livebook assets are public. Never put secrets (API keys, private account data)

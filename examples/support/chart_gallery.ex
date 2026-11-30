@@ -132,6 +132,15 @@ defmodule ChartGallery do
         height: 420
       ),
       chart(
+        "Lines GL",
+        "3D",
+        "GPU-rendered polylines on a geo coordinate system.",
+        lines_gl(),
+        gl: true,
+        height: 420,
+        maps: %{"gallery-map" => map_geo_json()}
+      ),
+      chart(
         "Flow GL",
         "3D",
         "Vector field on a cartesian plane.",
@@ -1353,6 +1362,32 @@ defmodule ChartGallery do
           "symbolSize" => 12,
           "itemStyle" => %{"color" => "#f59e0b", "opacity" => 0.95},
           "lineStyle" => %{"width" => 1.5, "color" => "rgba(56,189,248,0.45)"}
+        }
+      ]
+    })
+  end
+
+  defp lines_gl do
+    base(%{
+      "tooltip" => %{},
+      "geo" => %{
+        "map" => "gallery-map",
+        "roam" => false,
+        "silent" => true,
+        "itemStyle" => %{"color" => "#1e293b", "borderColor" => "#334155", "opacity" => 0.5}
+      },
+      "series" => [
+        %{
+          "type" => "linesGL",
+          "coordinateSystem" => "geo",
+          "polyline" => true,
+          "blendMode" => "lighter",
+          "data" => [
+            %{"coords" => [[0, 0], [5, 5], [10, 10]]},
+            %{"coords" => [[10, 10], [15, 5], [20, 10]]},
+            %{"coords" => [[0, 20], [5, 15], [10, 20], [15, 15], [20, 20]]}
+          ],
+          "lineStyle" => %{"width" => 4, "color" => "#38bdf8", "opacity" => 0.9}
         }
       ]
     })

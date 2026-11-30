@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add the `linesGL` WebGL example and document the external-SDK-only
+  `mapbox3D`/`maptalks3D` types.
+
 ## 0.6.0 - 2026-11-30
 
 - Add every remaining echarts-gl chart type: scatter3D, line3D, surface,

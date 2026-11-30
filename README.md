@@ -148,8 +148,9 @@ The gallery covers every built-in 2D chart family in ECharts 6:
 - extensibility: custom series with a JavaScript `renderItem`, passed through
   the `:functions` option;
 - 3D/GL: `bar3D`, `scatter3D`, `line3D`, `surface`, `globe`, `map3D`,
-  `lines3D`, `polygons3D`, `scatterGL`, `graphGL` and `flowGL`, loaded on
-  demand with `gl: true`.
+  `lines3D`, `polygons3D`, `scatterGL`, `graphGL`, `linesGL` and `flowGL`,
+  loaded on demand with `gl: true`. `mapbox3D` and `maptalks3D` need external
+  SDKs/tokens and are not bundled.
 
 See the
 [gallery notebook](https://github.com/Mateus-M-Reis/kino_echarts/blob/main/examples/gallery.livemd)

@@ -7,7 +7,7 @@ defmodule ChartGalleryTest do
   # so the 36 fixtures expose 34 distinct series types.
   @expected_series ~w(
     bar bar3D boxplot candlestick chord custom effectScatter flowGL funnel gauge
-    graph graphGL heatmap line line3D lines lines3D map map3D parallel
+    graph graphGL heatmap line line3D lines lines3D linesGL map map3D parallel
     pictorialBar pie polygons3D radar sankey scatter scatter3D scatterGL sunburst
     surface themeRiver tree treemap
   )
@@ -15,7 +15,7 @@ defmodule ChartGalleryTest do
   test "all gallery charts are well-formed option maps" do
     charts = ChartGallery.charts()
 
-    assert length(charts) == 36
+    assert length(charts) == 37
 
     Enum.each(charts, fn chart ->
       assert is_binary(chart.name)
@@ -70,6 +70,7 @@ defmodule ChartGalleryTest do
     "3D polygons",
     "Scatter GL",
     "Graph GL",
+    "Lines GL",
     "Flow GL"
   ]
 

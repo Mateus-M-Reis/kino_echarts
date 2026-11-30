@@ -1,12 +1,5 @@
 # KinoECharts gallery
 
-Every built-in ECharts 2D and 3D/GL chart family, rendered one cell at a time.
-
-## Setup
-
-Run this cell once. It installs `kino_echarts` from Hex and loads the
-gallery fixtures from this checkout.
-
 ```elixir
 Mix.install([
   {:kino, "~> 0.19"},
@@ -14,7 +7,17 @@ Mix.install([
 ])
 
 Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
+```
 
+Every built-in ECharts 2D and 3D/GL chart family, rendered one cell at a time.
+The setup cell installs the package and loads the fixtures from this checkout.
+
+## Tema
+
+Run this cell once. Choose **Escuro** or **Claro**, then re-evaluate a chart
+cell. Each chart is independent, so you can compare both themes side by side.
+
+```elixir
 theme_input = Kino.Input.select("Tema", [{"Escuro", "dark"}, {"Claro", "light"}], default: "dark")
 
 render_chart = fn name ->
@@ -23,9 +26,6 @@ end
 
 theme_input
 ```
-
-Choose **Escuro** or **Claro**, then re-evaluate a chart cell. Each chart is
-independent, so you can compare both themes side by side.
 
 ## Index
 
@@ -307,6 +307,14 @@ render_chart.("Scatter GL")
 
 ```elixir
 render_chart.("Graph GL")
+```
+
+## Lines GL
+
+**3D** — GPU-rendered polylines on a geo coordinate system.
+
+```elixir
+render_chart.("Lines GL")
 ```
 
 ## Flow GL

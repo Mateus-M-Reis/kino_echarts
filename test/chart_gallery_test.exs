@@ -4,15 +4,16 @@ defmodule ChartGalleryTest do
   use ExUnit.Case, async: true
 
   @expected_series ~w(
-    bar bar3D boxplot candlestick chord custom effectScatter funnel gauge graph
-    heatmap line lines map parallel pictorialBar pie radar sankey scatter
-    sunburst themeRiver tree treemap
+    bar bar3D boxplot candlestick chord custom effectScatter flowGL funnel gauge
+    graph graphGL heatmap line line3D lines lines3D map map3D parallel
+    pictorialBar pie polygons3D radar sankey scatter scatter3D scatterGL sunburst
+    surface themeRiver tree treemap
   )
 
   test "all gallery charts are well-formed option maps" do
     charts = ChartGallery.charts()
 
-    assert length(charts) == 26
+    assert length(charts) == 36
 
     Enum.each(charts, fn chart ->
       assert is_binary(chart.name)

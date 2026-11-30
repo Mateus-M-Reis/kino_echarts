@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 - 2026-11-30
+
+- Add every remaining echarts-gl chart type: scatter3D, line3D, surface,
+  globe, map3D, lines3D, polygons3D, scatterGL, graphGL and flowGL.
+- Expand the gallery to 36 charts, including all 2D series and WebGL 3D
+  families, with theme-aware fixtures.
+
 ## 0.5.0 - 2026-11-30
 
 - Add explicit `:light` and `:dark` theme presets.

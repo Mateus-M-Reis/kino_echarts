@@ -55,6 +55,89 @@ defmodule ChartGallery do
         height: 420
       ),
       chart(
+        "3D scatter",
+        "3D",
+        "WebGL points in a three-dimensional grid.",
+        scatter_3d(),
+        gl: true,
+        height: 420
+      ),
+      chart(
+        "3D line",
+        "3D",
+        "A polyline traced through a 3D grid.",
+        line_3d(),
+        gl: true,
+        height: 420
+      ),
+      chart(
+        "3D surface",
+        "3D",
+        "A parametric surface rendered with echarts-gl.",
+        surface_3d(),
+        gl: true,
+        height: 420
+      ),
+      chart(
+        "Globe",
+        "3D",
+        "A WebGL globe with 3D scatter points.",
+        globe(),
+        gl: true,
+        height: 420
+      ),
+      chart(
+        "3D map",
+        "3D",
+        "GeoJSON regions extruded by the WebGL renderer.",
+        map_3d(),
+        gl: true,
+        height: 420,
+        maps: %{"gallery-map" => map_geo_json()}
+      ),
+      chart(
+        "3D lines",
+        "3D",
+        "Flight-style trajectories over a 3D map.",
+        lines_3d(),
+        gl: true,
+        height: 420,
+        maps: %{"gallery-map" => map_geo_json()}
+      ),
+      chart(
+        "3D polygons",
+        "3D",
+        "Polygon regions drawn on the 3D geo coordinate system.",
+        polygons_3d(),
+        gl: true,
+        height: 420,
+        maps: %{"gallery-map" => map_geo_json()}
+      ),
+      chart(
+        "Scatter GL",
+        "3D",
+        "Large point cloud rendered on the GPU.",
+        scatter_gl(),
+        gl: true,
+        height: 420
+      ),
+      chart(
+        "Graph GL",
+        "3D",
+        "Force-directed network rendered with WebGL.",
+        graph_gl(),
+        gl: true,
+        height: 420
+      ),
+      chart(
+        "Flow GL",
+        "3D",
+        "Vector field on a cartesian plane.",
+        flow_gl(),
+        gl: true,
+        height: 420
+      ),
+      chart(
         "Custom",
         "Extensibility",
         "Custom series rendered by a JavaScript callback.",
@@ -986,6 +1069,312 @@ defmodule ChartGallery do
           "shading" => "lambert",
           "itemStyle" => %{"opacity" => 0.9},
           "label" => %{"show" => false}
+        }
+      ]
+    })
+  end
+
+  defp scatter_3d do
+    data =
+      for x <- 0..9, y <- 0..9 do
+        [x, y, :math.sin(x / 2) + :math.cos(y / 2) + 2]
+      end
+
+    base(%{
+      "tooltip" => %{},
+      "xAxis3D" => %{"type" => "value"},
+      "yAxis3D" => %{"type" => "value"},
+      "zAxis3D" => %{"type" => "value"},
+      "grid3D" => %{
+        "boxWidth" => 100,
+        "boxDepth" => 80,
+        "boxHeight" => 70,
+        "viewControl" => %{"distance" => 200, "autoRotate" => false}
+      },
+      "series" => [
+        %{
+          "type" => "scatter3D",
+          "data" => data,
+          "symbolSize" => 7,
+          "shading" => "lambert",
+          "itemStyle" => %{"opacity" => 0.9}
+        }
+      ]
+    })
+  end
+
+  defp line_3d do
+    data =
+      for i <- 0..40 do
+        [i / 4, :math.sin(i / 4) * 5, i / 8]
+      end
+
+    base(%{
+      "tooltip" => %{},
+      "xAxis3D" => %{"type" => "value"},
+      "yAxis3D" => %{"type" => "value"},
+      "zAxis3D" => %{"type" => "value"},
+      "grid3D" => %{
+        "boxWidth" => 100,
+        "boxDepth" => 70,
+        "boxHeight" => 70,
+        "viewControl" => %{"distance" => 190, "autoRotate" => false}
+      },
+      "series" => [
+        %{
+          "type" => "line3D",
+          "data" => data,
+          "lineStyle" => %{"width" => 4, "color" => "#38bdf8"}
+        }
+      ]
+    })
+  end
+
+  defp surface_3d do
+    data =
+      for x <- -5..5, y <- -5..5 do
+        [x, y, :math.sin(:math.sqrt(x * x + y * y)) * 3]
+      end
+
+    base(%{
+      "tooltip" => %{},
+      "xAxis3D" => %{"type" => "value"},
+      "yAxis3D" => %{"type" => "value"},
+      "zAxis3D" => %{"type" => "value"},
+      "grid3D" => %{
+        "boxWidth" => 100,
+        "boxDepth" => 100,
+        "boxHeight" => 70,
+        "viewControl" => %{"distance" => 210, "autoRotate" => false}
+      },
+      "series" => [
+        %{
+          "type" => "surface",
+          "data" => data,
+          "shading" => "lambert",
+          "wireframe" => %{"show" => false}
+        }
+      ]
+    })
+  end
+
+  defp globe do
+    base(%{
+      "tooltip" => %{},
+      "globe" => %{
+        "baseColor" => "#1e3a5f",
+        "environment" => "#0b0f14",
+        "shading" => "color",
+        "viewControl" => %{"autoRotate" => false, "distance" => 180}
+      },
+      "series" => [
+        %{
+          "type" => "scatter3D",
+          "coordinateSystem" => "globe",
+          "data" => [
+            [0, 0, 10],
+            [30, 20, 8],
+            [-40, 10, 12],
+            [120, -20, 9]
+          ],
+          "symbolSize" => 9,
+          "itemStyle" => %{"color" => "#f59e0b"}
+        }
+      ]
+    })
+  end
+
+  defp map_3d do
+    base(%{
+      "tooltip" => %{},
+      "geo3D" => %{
+        "map" => "gallery-map",
+        "boxHeight" => 12,
+        "regionHeight" => 4,
+        "itemStyle" => %{"color" => "#1e3a5f", "opacity" => 0.95, "borderWidth" => 1},
+        "viewControl" => %{"distance" => 130, "alpha" => 35, "beta" => 20, "autoRotate" => false}
+      },
+      "visualMap" => %{
+        "show" => false,
+        "min" => 0,
+        "max" => 25,
+        "inRange" => %{"color" => ["#1e3a5f", "#38bdf8", "#f59e0b"]}
+      },
+      "series" => [
+        %{
+          "type" => "map3D",
+          "map" => "gallery-map",
+          "regionHeight" => 4,
+          "itemStyle" => %{"color" => "#1e3a5f", "opacity" => 0.9, "borderWidth" => 1},
+          "viewControl" => %{
+            "distance" => 130,
+            "alpha" => 35,
+            "beta" => 20,
+            "autoRotate" => false
+          },
+          "data" => [
+            %{"name" => "Noroeste", "value" => 10},
+            %{"name" => "Nordeste", "value" => 18},
+            %{"name" => "Sudoeste", "value" => 14},
+            %{"name" => "Sudeste", "value" => 22}
+          ]
+        }
+      ]
+    })
+  end
+
+  defp lines_3d do
+    base(%{
+      "tooltip" => %{},
+      "geo3D" => %{
+        "map" => "gallery-map",
+        "regionHeight" => 1,
+        "itemStyle" => %{"opacity" => 0.35, "borderWidth" => 1},
+        "viewControl" => %{"distance" => 120, "autoRotate" => false}
+      },
+      "series" => [
+        %{
+          "type" => "lines3D",
+          "coordinateSystem" => "geo3D",
+          "data" => [
+            %{"coords" => [[0, 0, 4], [10, 10, 8]]},
+            %{"coords" => [[10, 10, 4], [0, 20, 9]]},
+            %{"coords" => [[0, 20, 4], [10, 0, 7]]}
+          ],
+          "lineStyle" => %{"width" => 2, "color" => "#38bdf8", "opacity" => 0.9},
+          "effect" => %{"show" => true, "trailWidth" => 2, "constantSpeed" => 18}
+        }
+      ]
+    })
+  end
+
+  defp polygons_3d do
+    polygon = fn name, value, coords ->
+      %{"name" => name, "value" => value, "coords" => [coords]}
+    end
+
+    base(%{
+      "tooltip" => %{},
+      "geo3D" => %{
+        "map" => "gallery-map",
+        "boxHeight" => 10,
+        "regionHeight" => 1,
+        "itemStyle" => %{"color" => "#1e3a5f", "opacity" => 0.35},
+        "viewControl" => %{"distance" => 130, "alpha" => 35, "beta" => 20, "autoRotate" => false}
+      },
+      "visualMap" => %{
+        "show" => false,
+        "min" => 0,
+        "max" => 25,
+        "inRange" => %{"color" => ["#1e3a5f", "#38bdf8", "#f59e0b"]}
+      },
+      "series" => [
+        %{
+          "type" => "polygons3D",
+          "coordinateSystem" => "geo3D",
+          "data" => [
+            polygon.("Noroeste", 10, [[0, 10], [10, 10], [10, 20], [0, 20], [0, 10]]),
+            polygon.("Nordeste", 18, [[10, 10], [20, 10], [20, 20], [10, 20], [10, 10]]),
+            polygon.("Sudoeste", 14, [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]),
+            polygon.("Sudeste", 22, [[10, 0], [20, 0], [20, 10], [10, 10], [10, 0]])
+          ]
+        }
+      ]
+    })
+  end
+
+  defp scatter_gl do
+    data =
+      for i <- 0..700 do
+        x = :math.sin(i / 11) * 42 + 50
+        y = :math.cos(i / 17) * 42 + 50
+        [x, y]
+      end
+
+    base(%{
+      "tooltip" => %{},
+      "grid" => %{
+        "left" => 48,
+        "right" => 24,
+        "top" => 30,
+        "bottom" => 42,
+        "containLabel" => true
+      },
+      "xAxis" => %{"type" => "value", "min" => 0, "max" => 100},
+      "yAxis" => %{"type" => "value", "min" => 0, "max" => 100},
+      "series" => [
+        %{
+          "type" => "scatterGL",
+          "data" => data,
+          "symbolSize" => 3,
+          "itemStyle" => %{"opacity" => 0.55}
+        }
+      ]
+    })
+  end
+
+  defp graph_gl do
+    nodes =
+      for i <- 0..24 do
+        angle = i / 25 * :math.pi() * 2
+
+        %{
+          "id" => "n#{i}",
+          "name" => "N#{i}",
+          "x" => :math.cos(angle) * (5 + rem(i, 4)),
+          "y" => :math.sin(angle) * (5 + rem(i, 4)),
+          "value" => i + 1
+        }
+      end
+
+    links =
+      for i <- 1..24 do
+        %{"source" => "n0", "target" => "n#{i}"}
+      end
+
+    base(%{
+      "tooltip" => %{},
+      "series" => [
+        %{
+          "type" => "graphGL",
+          "data" => nodes,
+          "links" => links,
+          "force" => %{"repulsion" => 120, "edgeLength" => 24},
+          "symbol" => "circle",
+          "symbolSize" => 12,
+          "itemStyle" => %{"color" => "#f59e0b", "opacity" => 0.95},
+          "lineStyle" => %{"width" => 1.5, "color" => "rgba(56,189,248,0.45)"}
+        }
+      ]
+    })
+  end
+
+  defp flow_gl do
+    data =
+      for x <- 0..10, y <- 0..10 do
+        [x, y, :math.sin(y / 2), :math.cos(x / 2)]
+      end
+
+    base(%{
+      "tooltip" => %{},
+      "grid" => %{
+        "left" => 48,
+        "right" => 24,
+        "top" => 30,
+        "bottom" => 42,
+        "containLabel" => true
+      },
+      "xAxis" => %{"type" => "value", "min" => 0, "max" => 10},
+      "yAxis" => %{"type" => "value", "min" => 0, "max" => 10},
+      "series" => [
+        %{
+          "type" => "flowGL",
+          "coordinateSystem" => "cartesian2d",
+          "data" => data,
+          "particleDensity" => 3,
+          "particleSize" => 4,
+          "particleSpeed" => 2,
+          "particleColor" => "#38bdf8"
         }
       ]
     })

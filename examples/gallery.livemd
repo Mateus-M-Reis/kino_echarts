@@ -1,7 +1,6 @@
 # KinoECharts gallery
 
-Every built-in ECharts 2D chart family, plus an optional 3D example, rendered
-one cell at a time.
+Every built-in ECharts 2D and 3D/GL chart family, rendered one cell at a time.
 
 ## Setup
 
@@ -264,6 +263,86 @@ render_chart.("3D bar")
 ```
 
 
+## 3D scatter
+
+**3D** — WebGL points in a three-dimensional grid.
+
+```elixir
+render_chart.("3D scatter")
+```
+
+## 3D line
+
+**3D** — A polyline traced through a 3D grid.
+
+```elixir
+render_chart.("3D line")
+```
+
+## 3D surface
+
+**3D** — A parametric surface rendered with echarts-gl.
+
+```elixir
+render_chart.("3D surface")
+```
+
+## Globe
+
+**3D** — A WebGL globe with 3D scatter points.
+
+```elixir
+render_chart.("Globe")
+```
+
+## 3D map
+
+**3D** — GeoJSON regions extruded by the WebGL renderer.
+
+```elixir
+render_chart.("3D map")
+```
+
+## 3D lines
+
+**3D** — Flight-style trajectories over a 3D map.
+
+```elixir
+render_chart.("3D lines")
+```
+
+## 3D polygons
+
+**3D** — Polygon regions drawn on the 3D geo coordinate system.
+
+```elixir
+render_chart.("3D polygons")
+```
+
+## Scatter GL
+
+**3D** — Large point cloud rendered on the GPU.
+
+```elixir
+render_chart.("Scatter GL")
+```
+
+## Graph GL
+
+**3D** — Force-directed network rendered with WebGL.
+
+```elixir
+render_chart.("Graph GL")
+```
+
+## Flow GL
+
+**3D** — Vector field on a cartesian plane.
+
+```elixir
+render_chart.("Flow GL")
+```
+
 ## Custom
 
 **Extensibility** — Custom series rendered by a JavaScript callback.
@@ -279,9 +358,11 @@ render_chart.("Custom")
   radar, candlestick, boxplot, heatmap, map, tree, treemap, sunburst, graph,
   gauge, funnel, parallel, sankey, pictorialBar, themeRiver, lines, calendar,
   chord, matrix and custom.
+- All echarts-gl chart types are covered: bar3D, scatter3D, line3D, surface,
+  globe, map3D, lines3D, polygons3D, scatterGL, graphGL and flowGL.
 - `custom` series use the `:functions` option; the option stores a
   `%{"$function" => "name"}` marker and the client compiles the JavaScript.
 - 3D charts set `gl: true`; the client then loads the bundled `echarts-gl`
-  extension. The gallery includes a `bar3D` example.
+  extension only when needed.
 - Each chart is its own cell, so a failure in one example does not take down
   the rest of the gallery.

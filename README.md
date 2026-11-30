@@ -13,7 +13,7 @@ supports. The ECharts 6 bundle is vendored, so charts work offline.
 Once published on Hex:
 
 ```elixir
-Mix.install([{:kino_echarts, "~> 0.5"}])
+Mix.install([{:kino_echarts, "~> 0.6"}])
 ```
 
 Until then, install straight from GitHub:
@@ -21,7 +21,7 @@ Until then, install straight from GitHub:
 ```elixir
 Mix.install([
   {:kino, "~> 0.19"},
-  {:kino_echarts, github: "Mateus-M-Reis/kino_echarts", tag: "v0.5.0"}
+  {:kino_echarts, github: "Mateus-M-Reis/kino_echarts", tag: "v0.6.0"}
 ])
 ```
 
@@ -152,8 +152,9 @@ The gallery covers every built-in 2D chart family in ECharts 6:
 - geo and matrix: map, matrix;
 - extensibility: custom series with a JavaScript `renderItem`, passed through
   the `:functions` option;
-- 3D: `bar3D`, `line3D`, `scatter3D`, `surface`, `map3D`, `globe`, `lines3D`
-  and the GL series, loaded on demand with `gl: true`.
+- 3D/GL: `bar3D`, `scatter3D`, `line3D`, `surface`, `globe`, `map3D`,
+  `lines3D`, `polygons3D`, `scatterGL`, `graphGL` and `flowGL`, loaded on
+  demand with `gl: true`.
 
 See the
 [gallery notebook](https://github.com/Mateus-M-Reis/kino_echarts/blob/main/examples/gallery.livemd)

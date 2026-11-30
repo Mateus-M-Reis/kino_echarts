@@ -7,6 +7,9 @@ Mix.install([
 ])
 
 Code.require_file(Path.join(__DIR__, "support/chart_gallery.ex"))
+
+# A dark default keeps every chart cell runnable before the Tema cell is run.
+render_chart = fn name -> ChartGallery.kino(name, theme: :dark) end
 ```
 
 ## Sobre

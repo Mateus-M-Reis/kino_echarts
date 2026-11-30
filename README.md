@@ -135,6 +135,14 @@ theme. Custom theme names and theme maps are passed through to `echarts.init/3`.
 The gallery notebook has a **Tema** selector; change it and re-evaluate a chart
 cell to compare light and dark.
 
+## Gallery
+
+![KinoECharts gallery](https://raw.githubusercontent.com/Mateus-M-Reis/kino_echarts/main/docs/images/gallery-overview.png)
+
+A few of the 39 bundled examples: line, candlestick, 3D bar and word cloud.
+The full gallery includes every 2D family, the GL/geo charts and the optional
+word cloud/liquid fill extensions.
+
 ## Charts
 
 The gallery covers every built-in 2D chart family in ECharts 6:

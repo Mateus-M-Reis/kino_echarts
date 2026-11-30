@@ -13,7 +13,7 @@ defmodule KinoECharts do
 
   ## Usage
 
-      Mix.install([{:kino_echarts, "~> 0.1"}])
+      Mix.install([{:kino_echarts, "~> 0.6"}])
 
       KinoECharts.new(%{
         xAxis: %{type: "category", data: ["Mon", "Tue", "Wed"]},
@@ -47,9 +47,11 @@ defmodule KinoECharts do
     * `:renderer` - `"canvas"` (default) or `"svg"`; SVG can be useful for
       crisp screenshots and printing, canvas is faster for large series
     * `:gl` - set to `true` to load the bundled `echarts-gl` extension for
-      `bar3D`, `scatter3D`, `line3D`, `surface`, `map3D` and `globe` series
+      `bar3D`, `scatter3D`, `line3D`, `surface`, `globe`, `map3D`, `lines3D`,
+      `polygons3D`, `scatterGL`, `graphGL` and `flowGL` charts
     * `:maps` - map of `name => GeoJSON` registered with ECharts before the
-      option is applied. Use this for `map` series
+      option is applied. Use this for `map`, `map3D`, `lines3D` and
+      `polygons3D` charts
     * `:functions` - map of callback name to JavaScript function source. Use
       `%{"$function" => "name"}` in the option where ECharts expects a
       function, such as a `custom` series' `renderItem`. Functions run in the
@@ -90,6 +92,9 @@ defmodule KinoECharts do
   """
   @spec new(option(), keyword()) :: %Kino.JS{}
   def new(option, opts \\ []) do
+    # ECharts owns validation of the option internals. We only guard the JSON
+    # boundary and the options this kino adds, so new series types do not need
+    # a package release just to be accepted.
     unless is_map(option) do
       raise ArgumentError,
             "expected an ECharts option map, got: #{inspect(option)}"
@@ -170,6 +175,8 @@ defmodule KinoECharts do
     kino
   end
 
+  # `nil` is how ECharts selects its default light palette. `:light` is a
+  # friendlier alias, while `:dark` maps to the built-in dark theme name.
   defp normalize_theme(nil), do: nil
   defp normalize_theme(:light), do: nil
   defp normalize_theme("light"), do: nil

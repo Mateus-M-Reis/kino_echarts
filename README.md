@@ -206,10 +206,15 @@ Run `livebook server examples` from the repository root.
 
 ```bash
 mix deps.get
-mix format
+mix format --check-formatted
 mix test
 mix docs
 ```
+
+Comments in the fixtures explain **why** an option or data shape is there
+(especially the GL coordinate systems); the ECharts option itself documents
+the happy path. Add one fixture per chart family and keep it theme-neutral so
+both light and dark galleries exercise the same option.
 
 The ECharts bundle lives in `priv/static/echarts.min.js` (Apache 2.0). The
 client entrypoint is `priv/static/main.js`.

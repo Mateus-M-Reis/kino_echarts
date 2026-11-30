@@ -3,6 +3,8 @@ Code.require_file(Path.expand("../examples/support/chart_gallery.ex", __DIR__))
 defmodule ChartGalleryTest do
   use ExUnit.Case, async: true
 
+  # `matrix` and calendar are coordinate systems that reuse the heatmap series,
+  # so the 36 fixtures expose 34 distinct series types.
   @expected_series ~w(
     bar bar3D boxplot candlestick chord custom effectScatter flowGL funnel gauge
     graph graphGL heatmap line line3D lines lines3D map map3D parallel

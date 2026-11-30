@@ -9,6 +9,8 @@ defmodule ChartGallery do
 
   @colors ["#38bdf8", "#f59e0b", "#34d399", "#a78bfa", "#f472b6", "#f87171"]
 
+  # One fixture per ECharts family. Options stay theme-neutral: the gallery
+  # applies only the background/text palette when it builds the kino.
   def charts do
     [
       chart("Line", "Cartesian", "Smooth line with an area fill.", line()),
@@ -166,6 +168,8 @@ defmodule ChartGallery do
     )
   end
 
+  # Small synthetic GeoJSON so map, map3D, lines3D and polygons3D examples work
+  # offline and do not depend on a world-atlas download.
   def map_geo_json do
     %{
       "type" => "FeatureCollection",
@@ -191,6 +195,8 @@ defmodule ChartGallery do
     }
   end
 
+  # Keep fixtures free of dark/light backgrounds; KinoECharts.new/2 receives the
+  # theme and `theme_overrides/1` supplies only the contrast-critical text.
   defp base(option) do
     Map.merge(
       %{
@@ -1041,6 +1047,9 @@ defmodule ChartGallery do
     })
   end
 
+  # The GL fixtures use the three ECharts GL coordinate systems:
+  # grid3D (bar/scatter/line/surface), geo3D (map/lines/polygons) and globe.
+  # Every chart entry below sets gl: true so the client loads echarts-gl.
   defp bar_3d do
     base(%{
       "tooltip" => %{},
@@ -1403,6 +1412,8 @@ defmodule ChartGallery do
     })
   end
 
+  # `renderItem` travels as source text and is compiled by the browser through
+  # the :functions option; it is never eval'd on the server.
   defp custom_renderer do
     """
     function (params, api) {

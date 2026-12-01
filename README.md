@@ -2,6 +2,7 @@
 
 [![Hex.pm](https://img.shields.io/hexpm/v/kino_echarts.svg)](https://hex.pm/packages/kino_echarts)
 [![HexDocs](https://img.shields.io/badge/hex-docs-lightgreen.svg)](https://hexdocs.pm/kino_echarts)
+[![CI](https://github.com/Mateus-M-Reis/kino_echarts/actions/workflows/ci.yml/badge.svg)](https://github.com/Mateus-M-Reis/kino_echarts/actions/workflows/ci.yml)
 [![License](https://img.shields.io/hexpm/l/kino_echarts.svg)](https://hex.pm/packages/kino_echarts)
 
 Apache [ECharts](https://echarts.apache.org) charts for

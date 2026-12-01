@@ -13,6 +13,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    env:
+      ECHARTS_PATH: ../echarts
+
     steps:
       - name: Check out kino_echarts
         uses: actions/checkout@v4

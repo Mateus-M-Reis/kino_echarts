@@ -111,8 +111,8 @@ to anyone who can load the notebook output.
 
 ## Development
 
-This repository expects the sibling `echarts` checkout, because `mix.exs` uses
-a path dependency during development:
+Releases depend on the published `echarts` package (`~> 0.1`). During
+development, point Mix at the sibling checkout:
 
 ```
 ~/Códigos/elixir/echarts
@@ -120,15 +120,9 @@ a path dependency during development:
 ```
 
 ```bash
-mix deps.get
-mix format --check-formatted
-mix test
-```
-
-When publishing, depend on the released version instead:
-
-```elixir
-{:echarts, "~> 0.1"}
+ECHARTS_PATH=../echarts mix deps.get
+ECHARTS_PATH=../echarts mix format --check-formatted
+ECHARTS_PATH=../echarts mix test
 ```
 
 ## License

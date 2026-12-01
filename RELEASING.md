@@ -9,6 +9,22 @@ overwritten after Hex's short correction window. Read the
 [rollback and retirement policy](#rollback-and-retirement-policy) before
 publishing.
 
+## Publish order
+
+`kino_echarts` depends on the published `echarts` package (`~> 0.1`).
+Publish `echarts` first — see `../echarts/RELEASING.md` — and only then run
+this release. If `mix deps.get` cannot resolve `~> 0.1`, the core package is
+not on Hex yet.
+
+For local development, point Mix at the sibling checkout instead:
+
+```bash
+ECHARTS_PATH=../echarts mix test
+```
+
+Never set `ECHARTS_PATH` while validating a release: the package must resolve
+the core dependency from Hex.
+
 ## Prerequisites
 
 - A Hex account that owns (or will own) the `kino_echarts` package.
@@ -85,7 +101,7 @@ the README or examples that should point at the new tag.
 Run the same checks as CI, then build the package:
 
 ```bash
-mix deps.get
+mix deps.get   # must resolve echarts from Hex, not from ../echarts
 mix format --check-formatted
 mix compile --warnings-as-errors
 mix test

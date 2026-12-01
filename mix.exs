@@ -27,12 +27,21 @@ defmodule KinoECharts.MixProject do
 
   defp deps do
     [
-      # Local development uses the sibling checkout. When publishing, depend on
-      # the released version: {:echarts, "~> 0.1"}.
-      {:echarts, path: "../echarts"},
+      {:echarts, echarts_dep()},
       {:kino, "~> 0.19"},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false}
     ]
+  end
+
+  # Releases depend on the published core package. For local development
+  # against the sibling checkout, run commands with ECHARTS_PATH set:
+  #
+  #     ECHARTS_PATH=../echarts mix test
+  defp echarts_dep do
+    case System.get_env("ECHARTS_PATH") do
+      nil -> "~> 0.1"
+      path -> [path: path]
+    end
   end
 
   defp package do

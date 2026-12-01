@@ -14,7 +14,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out kino_echarts
+        uses: actions/checkout@v4
+        with:
+          path: kino_echarts
+
+      # mix.exs uses a sibling path dependency while both packages live in the
+      # same workspace.
+      - name: Check out echarts
+        uses: actions/checkout@v4
+        with:
+          repository: Mateus-M-Reis/echarts
+          path: echarts
 
       - uses: erlef/setup-beam@v1
         with:
@@ -24,13 +35,27 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
-            deps
-            _build
-          key: ${{ runner.os }}-mix-${{ hashFiles('mix.lock') }}
+            kino_echarts/deps
+            kino_echarts/_build
+          key: ${{ runner.os }}-mix-${{ hashFiles('kino_echarts/mix.lock') }}
           restore-keys: ${{ runner.os }}-mix-
 
-      - run: mix deps.get
-      - run: mix format --check-formatted
-      - run: mix compile --warnings-as-errors
-      - run: mix test
-      - run: mix docs
+      - name: Install dependencies
+        working-directory: kino_echarts
+        run: mix deps.get
+
+      - name: Check formatting
+        working-directory: kino_echarts
+        run: mix format --check-formatted
+
+      - name: Compile with warnings as errors
+        working-directory: kino_echarts
+        run: mix compile --warnings-as-errors
+
+      - name: Run tests
+        working-directory: kino_echarts
+        run: mix test
+
+      - name: Build docs
+        working-directory: kino_echarts
+        run: mix docs

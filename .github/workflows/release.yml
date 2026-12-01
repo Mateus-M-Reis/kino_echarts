@@ -50,6 +50,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-otp-29.1-elixir-1.20.4-mix-
 
+      - name: Depend on the released echarts package
+        run: |
+          set -euo pipefail
+          # mix.exs uses a path dependency for local development; releases must
+          # use the published package.
+          sed -i 's|{:echarts, path: "../echarts"}|{:echarts, "~> 0.1"}|' mix.exs
+          grep -q '{:echarts, "~> 0.1"}' mix.exs
+
       - name: Install dependencies
         run: mix deps.get
 

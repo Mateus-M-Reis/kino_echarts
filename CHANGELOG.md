@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 - 2026-12-01
+
+- Move the renderer, the vendored bundles and the Kino integration to the new
+  [`echarts`](https://hex.pm/packages/echarts) package.
+- `KinoECharts` is now a compatibility wrapper over `ECharts.Kino`.
+- Charts are live kinos: `KinoECharts.push/2` updates a chart in place and
+  `KinoECharts.subscribe/3,4` delivers browser events.
+- The gallery, the SmartCell, the Phoenix integration and the visual tests
+  moved to the `echarts` repository.
+
 ## 0.7.1 - 2026-11-30
 
 - Reject `gl: true` with the SVG renderer; WebGL requires canvas.

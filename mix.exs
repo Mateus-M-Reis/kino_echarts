@@ -1,7 +1,7 @@
 defmodule KinoECharts.MixProject do
   use Mix.Project
 
-  @version "0.7.1"
+  @version "0.8.0"
   @source_url "https://github.com/Mateus-M-Reis/kino_echarts"
 
   def project do
@@ -27,6 +27,9 @@ defmodule KinoECharts.MixProject do
 
   defp deps do
     [
+      # Local development uses the sibling checkout. When publishing, depend on
+      # the released version: {:echarts, "~> 0.1"}.
+      {:echarts, path: "../echarts"},
       {:kino, "~> 0.19"},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false}
     ]
@@ -35,7 +38,7 @@ defmodule KinoECharts.MixProject do
   defp package do
     [
       licenses: ["MIT"],
-      files: ~w(lib priv README.md LICENSE NOTICE CHANGELOG.md .formatter.exs mix.exs),
+      files: ~w(lib README.md LICENSE NOTICE CHANGELOG.md .formatter.exs mix.exs),
       links: %{"GitHub" => @source_url}
     ]
   end

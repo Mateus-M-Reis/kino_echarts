@@ -12,6 +12,14 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - elixir: "1.15.8"
+            otp: "26.2.5"
+          - elixir: "1.20.4"
+            otp: "29.1"
 
     env:
       ECHARTS_PATH: ../echarts
@@ -32,15 +40,15 @@ jobs:
 
       - uses: erlef/setup-beam@v1
         with:
-          otp-version: "29.1"
-          elixir-version: "1.20.4"
+          otp-version: ${{ matrix.otp }}
+          elixir-version: ${{ matrix.elixir }}
 
       - uses: actions/cache@v4
         with:
           path: |
             kino_echarts/deps
             kino_echarts/_build
-          key: ${{ runner.os }}-mix-${{ hashFiles('kino_echarts/mix.lock') }}
+          key: ${{ runner.os }}-otp-${{ matrix.otp }}-elixir-${{ matrix.elixir }}-mix-${{ hashFiles('kino_echarts/mix.lock') }}
           restore-keys: ${{ runner.os }}-mix-
 
       - name: Install dependencies

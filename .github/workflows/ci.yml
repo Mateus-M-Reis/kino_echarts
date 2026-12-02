@@ -26,14 +26,14 @@ jobs:
 
     steps:
       - name: Check out kino_echarts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: kino_echarts
 
       # mix.exs uses a sibling path dependency while both packages live in the
       # same workspace.
       - name: Check out echarts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Mateus-M-Reis/echarts
           path: echarts
